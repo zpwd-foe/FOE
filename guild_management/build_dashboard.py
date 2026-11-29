@@ -68,7 +68,7 @@ class PageInspector(HTMLParser):
             self.ids.append(str(values["id"]))
         if tag == "h1":
             self.h1_count += 1
-        for name in ("href", "src"):
+        for name in ("href", "src", "data-avatar", "data-image"):
             if values.get(name):
                 self.references.append(str(values[name]))
         if values.get("srcset"):
@@ -672,6 +672,7 @@ def page(
     styles_asset: str,
     icon_asset: str,
     scripts: str = "",
+    additional_styles: tuple[str, ...] = (),
 ) -> str:
     return render(
         base_template,
@@ -682,11 +683,61 @@ def page(
             "main_class": html.escape(main_class, quote=True),
             "content": content,
             "styles_asset": html.escape(styles_asset, quote=True),
+            "additional_styles": "".join(
+                f'\n    <link rel="stylesheet" href="{html.escape(url, quote=True)}">'
+                for url in additional_styles
+            ),
             "icon_asset": html.escape(icon_asset, quote=True),
             "scripts": scripts,
             "year": dt.date.today().year,
         },
     )
+
+
+def publish_chronicle_chapter(
+    output_dir: Path, base_template: str, styles_asset: str, icon_asset: str,
+) -> Path:
+    """Build Chapter 2 with the shared portal navigation and its own gallery assets."""
+    source = SITE_DIR / "chronicle" / "chapter-2"
+    destination = output_dir / "resources" / "guild-chronicle" / "chapter-2"
+    destination.mkdir(parents=True, exist_ok=True)
+    files: dict[str, Path] = {}
+    for asset in sorted((source / "assets").rglob("*")):
+        if not asset.is_file():
+            continue
+        relative = asset.relative_to(source / "assets")
+        folder = destination / "assets" / relative.parent
+        folder.mkdir(parents=True, exist_ok=True)
+        if asset.suffix == ".txt":
+            (folder / asset.name).write_bytes(asset.read_bytes())
+        elif asset.suffix in CACHEABLE_ASSET_SUFFIXES:
+            key = "_".join(relative.with_suffix("").parts).replace("-", "_")
+            files[key] = fingerprinted_asset(asset, folder, asset.stem)
+
+    urls = {key: "/" + path.relative_to(output_dir).as_posix() for key, path in files.items()}
+    style = source / "guide.css"
+    sheet = fingerprinted_asset(style, destination, "guide", render(read_text(style), urls).encode())
+    script = fingerprinted_asset(source / "guide.js", destination, "guide")
+    write_text(
+        destination / "index.html",
+        page(
+            base_template,
+            title="At the Finish Line | Guild Chronicle | GoE Guild Portal",
+            description="Read 3 Point’s dinosaur race and find the four riders and 44 spectators in the finish-line seating guide.",
+            active_nav="resources",
+            main_class="guide-page",
+            content=render(read_text(source / "chapter.html"), urls),
+            styles_asset=styles_asset,
+            icon_asset=icon_asset,
+            additional_styles=(sheet.name,),
+            scripts=f'    <script defer src="{script.name}"></script>',
+        ),
+    )
+    current = {*files.values(), sheet, script}
+    for previous in destination.rglob("*"):
+        if previous.is_file() and FINGERPRINTED_ASSET_PATTERN.search(previous.name) and previous not in current:
+            previous.unlink()
+    return files["finish_960"]
 
 
 def redirect_page(*, target: str, styles_asset: str, icon_asset: str) -> str:
@@ -848,7 +899,7 @@ def publish_dashboard(
         page(
             base_template,
             title="Resources | GoE Guild Portal",
-            description="Official GoE guild policies, guides, and shared references.",
+            description="Official guild policies, guides, and stories from the Guardians of Elysium.",
             active_nav="resources",
             main_class="shell shell--resources",
             content=resources_content,
@@ -879,14 +930,27 @@ def publish_dashboard(
     })
     assets.update(publish_prime_post(output_dir, assets["icon"], portal_header=portal_header))
 
+    if any(resource.get("layout") == "chronicle" for resource in resources):
+        assets["chronicle_cover"] = publish_chronicle_chapter(
+            output_dir, base_template, styles_asset, icon_asset
+        )
+    resource_assets = {
+        f"{key}_asset": "/" + asset.relative_to(output_dir).as_posix()
+        for key, asset in assets.items()
+    }
     resource_template = read_text(SITE_DIR / "pages" / "resource.html")
     for resource in resources:
+        layout = str(resource.get("layout", "policy"))
+        additional_styles = ()
         article = render(
             read_text(SITE_DIR / "content" / str(resource["contentFile"])),
-            {f"{key}_asset": f"/{asset.name}" for key, asset in assets.items()},
+            resource_assets,
         )
-        layout = str(resource.get("layout", "policy"))
-        if layout == "dashboard":
+        if layout == "chronicle":
+            resource_content = article
+            main_class = "shell shell--chronicle"
+            additional_styles = (resource_assets["guild_chronicle_asset"],)
+        elif layout == "dashboard":
             resource_content = article
             main_class = "shell shell--gbg-dashboard"
         else:
@@ -925,6 +989,7 @@ def publish_dashboard(
                 content=resource_content,
                 styles_asset=styles_asset,
                 icon_asset=icon_asset,
+                additional_styles=additional_styles,
             ),
         )
 

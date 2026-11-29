@@ -505,9 +505,13 @@ Portal routes:
 - `/tools/` — guild tools
 - `/tools/gb-prime-post/` — Great Building priming calculator and promotion messages
 - `/resources/` — guild resource library
+- `/resources/guild-chronicle/` — chapter index, with a reserved first chapter
+- `/resources/guild-chronicle/chapter-2/` — 3 Point’s dinosaur race, finish-line panorama, and interactive seating guide
 - `/resources/road-efficiency/` — illustrated guide to road efficiency and space-saving city layouts
 - `/resources/guild-expedition-lottery-rules/` — lottery rules
 - `/resources/foe-tools-copper-gold-rate-setup/` — illustrated FOE Tools setup, priming, and promotion-message guide
+
+Track all Guild Chronicle updates in [FOE-60](https://zpwd.atlassian.net/browse/FOE-60).
 
 ### Great Building Prime & Post
 

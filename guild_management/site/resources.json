@@ -59,6 +59,21 @@
       "audience": "All GoE guild members",
       "contentFile": "gbg-coin-trial-report.html",
       "layout": "dashboard"
+    },
+    {
+      "slug": "guild-chronicle",
+      "title": "Guild Chronicle",
+      "shortTitle": "Guild Chronicle",
+      "description": "Read stories from the Guardians of Elysium and meet the guildmates in the illustrations.",
+      "category": "Guild life",
+      "status": "Stories",
+      "owner": "Guardians of Elysium",
+      "effectiveDate": "November 28, 2026",
+      "lastReviewed": "November 28, 2026",
+      "version": "1.0",
+      "audience": "All GoE guild members",
+      "contentFile": "guild-chronicle.html",
+      "layout": "chronicle"
     }
   ]
 }
