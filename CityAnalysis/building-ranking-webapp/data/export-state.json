@@ -1,257 +1,257 @@
 {
   "ageAssets": {
     "ArcticFuture": {
-      "brotliSha256": "aa7a522346b9584da47068e5bcf964bd36c835b2c12b35ea001e4e8daa175c68",
-      "compressedSha256": "dad12d6bfd678468be0cf58b8696e88b55cb72172cfc80c8afe84b05d2af39fb",
-      "sha256": "0555fb34cb956ff44eb81fbdb3d04db06c31d68c9118ace82c3f817a421fc29a"
+      "brotliSha256": "bb0a8d413ef83dcadeb7f8889212cfbfb419761ee83535450b1470ca4ba53b91",
+      "compressedSha256": "c0bda5784ba07941b1a510d590f939b985df8ad7ddd5a4d262227c5dda997239",
+      "sha256": "a4e4d3eac33813de52db7cbf91f70ffd401112f5244b87d9e594f02fc03fd960"
     },
     "BronzeAge": {
-      "brotliSha256": "81628a4be8d8786b2a071323c131989ad2746bedc799a847d97c1eb45a2c5511",
-      "compressedSha256": "207be7303cc56da9e094d40d13465434cfa09f6392e9e84225f4dd6b2a15fe36",
-      "sha256": "08760b14a97f6d40fd105e7baf7ceed4b954d6952d9c9d7b999ea13b947d9a3c"
+      "brotliSha256": "62eae10a7fa0eac8a80b18374c67425ec27386a360a8d53ed4258da3f8322c58",
+      "compressedSha256": "0074fde47e3abd3011f7175b7273b61c462b0c3a9433749f9a52ef665328776d",
+      "sha256": "dba748f3ada9c99b19723cdbac913171a4df676cd3f29cdf07c1b119b5cd3586"
     },
     "ColonialAge": {
-      "brotliSha256": "3587d2d2a352e61daf3588824e1de703618b74f0565169ea2e366847e67144a3",
-      "compressedSha256": "48c5c91fed963d11cd90d09dfb1f283e17280cce5e6ac026f3babeb1afeada81",
-      "sha256": "ba7b32c55a55d6d129ee9ddbe927de6d79878c05f44ac6e2fb13dbe27d9e7228"
+      "brotliSha256": "d8bf9ce19901abb52065d5ff931bbb91b36a37bf7cce2e0982602efc6a4b6772",
+      "compressedSha256": "54ce6ed64938597324ed6dec8bcbe978766fe3594536ad32616ab43691dc0992",
+      "sha256": "08c335fdee6265e05c758b8fe878df659e47ad8b28ce06d5184fba69fa157c1b"
     },
     "ContemporaryEra": {
-      "brotliSha256": "5b7533d5a57202332544960e462285bf70e2dcccc2a1646d0d927f5289fe3391",
-      "compressedSha256": "de5fb808d417ebfe38beb3d18ef439f6f7c473fac2d7ae3ed36190050d7ceaa1",
-      "sha256": "fb05ebff86b3953168af8c66f039e8e191fbed15a922e6fc678c81026fb6f9c3"
+      "brotliSha256": "0c19d86850bab44b9200fb45ecbd07f27688b35444e0806d7a98547152ad6d83",
+      "compressedSha256": "b17a0c5b7d1a0675dd83fe2344b10ee418f64519c0ba9e531e7328cc73af45fd",
+      "sha256": "aa0123923967fc6bd28a4101b0652eaf5cce0631e25beb13cf0250fc20af2874"
     },
     "EarlyMiddleAge": {
-      "brotliSha256": "cbae87476e2317b01b83d0a6eaa3a5ebef5f0838c7c2adfd8f469560ad864624",
-      "compressedSha256": "5f826462d10298c41f3a57f1d957d6f2854b34aefb20e7cdd3f85a5e429c186a",
-      "sha256": "e3f8bb478d54cbaaaf9f85217adb60d6c9acfca0c308c2976ba9817cdb047f81"
+      "brotliSha256": "489b94941af09dd6d3c9666c9937818104abadddcb877cce923d26efecc9b5dd",
+      "compressedSha256": "ffc3c3bea95ea66eda8137786b174d604137a9c8d2419a05b613a2a403d17646",
+      "sha256": "044ffad4e988bb6d3954052e0bf648b48b5f0af9f99d4e8421ec835a489a5814"
     },
     "FutureEra": {
-      "brotliSha256": "7ae3b14554be2b58ceec77fd9811676aa7f7f9c836ad59fb670474b50e23bdd8",
-      "compressedSha256": "cb40c71436793eed7a2aebe17bbdc15be3fafc97714bb29f26be72698a9cf69b",
-      "sha256": "3979d2d13503acee2ec2ba3264b805d05415a17800048838660d627b6ead53a0"
+      "brotliSha256": "4b174aaf42913934ef8f3dac38c8b5a451f29588d1ca2b4c002fcadff8393b65",
+      "compressedSha256": "27e71720402cb05ec4a274fb965a7e425bc7511de9604c8c9aba3a8f9ede11ce",
+      "sha256": "401588c6366f09d923f3fbdfff19d283f96088001edb11775f964881db553be1"
     },
     "HighMiddleAge": {
-      "brotliSha256": "5de42cd5ebe61944bd45d21c56b9106baf4ddd211236308e21399634e4a3ea74",
-      "compressedSha256": "e343763dd5e58842a7587bfff5726c6531bf29608954b94ae168bf190a52c869",
-      "sha256": "3d4aa1777083bf49031f92f868703a885140d2fd6994e16eb5ea117d346236b6"
+      "brotliSha256": "8772260826ba250fb2c03b1587cb700657eba4f910ee6817ea466a93c2a2db7c",
+      "compressedSha256": "c19996e0bd67ca8f928fee680036a407b92cbb5805088485cb56812b2c0dafb5",
+      "sha256": "444a741bd70e7b0514139802db88a2d7e15b4fce6ad8d021348721390bf6326e"
     },
     "IndustrialAge": {
-      "brotliSha256": "4f084f9f77100c0ae3a42e3a9864b2f856e025679099b9c12b31053372d2ec86",
-      "compressedSha256": "5df7f8d937e6a9bd804944259fd880a317bc4eda3dd8ba16cd0ebff2ab728d5c",
-      "sha256": "6a14b4226d41c322a9a3fd7e972785404ac1c42187479e7c52111f1c55a72602"
+      "brotliSha256": "149c76eafc166496d8c8fce0b5a661fb41efd2cfda1d3594c3004b287f6a5e56",
+      "compressedSha256": "a389807675c94cd79178c9f2250e0a7e1e68274090baf1c70b016ec7211ae352",
+      "sha256": "b28110c24bd3c4dcf5ef273d11e31c1078b217307d48e2b95c93ac9ccedd9290"
     },
     "IronAge": {
-      "brotliSha256": "de03ae02ecf3a2a05708fcfc6297a9545de2d0432739727392e371147dd36e62",
-      "compressedSha256": "9083d5f9f527cb08fc72154754e8651700f245a64af1e78605eb11e8682cf647",
-      "sha256": "65953a0875efdb3e1edce8e5577064488e4843f67bf2b9194e910e367d432b87"
+      "brotliSha256": "ab853c314472a9c825888e5e57260a943c3c66141a5ff8e814bd7ff5572511e3",
+      "compressedSha256": "7abb9e8cc77146309eb1a86da3adc253f21ca8ba4301d5c71678159803d5a274",
+      "sha256": "50b08e16031252a3f56b4e6f74b524199ef4a97273313bb578cd3311d9ac839d"
     },
     "LateMiddleAge": {
-      "brotliSha256": "dd05d444c002999fdac36e94a6411eb11b791daf2b5f7a5040b1d4f87e83e839",
-      "compressedSha256": "0e91fface37beaa4ab117dfb3e8907a51ab7fe99de954c1a605d9db869beed0c",
-      "sha256": "e0f315a60b0a7a85f49c946569e75252123eeb9d7053ee0244db94f07b213b7b"
+      "brotliSha256": "87a5e51f6e4670d969798a219461f482c7d2853ab4abc17f6a9b3ec5ecfaad13",
+      "compressedSha256": "508b7f5ae9b8c7fcbec62a4b5a2a8e08525bd90d45261b4d177dc45124f5dc03",
+      "sha256": "f26dddfb4bec582ad4f2e4b10230474dc79d032e9cfc1ed9c5705850c0b42266"
     },
     "ModernEra": {
-      "brotliSha256": "a0bb1ae1ba2d6c07e9b7943ad444c3e4c8a5fad507436aaa9bbab46c51da1cab",
-      "compressedSha256": "4dce7d3b14ff94f375acd2261f9b6b7572b492d961c322af33512bc25dc73a82",
-      "sha256": "74c6d7c353c48ed0668869b8a068f801b018a517aa2df8cf02d204456b72ef6d"
+      "brotliSha256": "7ac249d2665d17f18567d7e3b34daf24897b087a8b9527f8824310890c235323",
+      "compressedSha256": "e8a12970739e0551478e1c2a165138482946774e7312b7d53789f6b0beb93be1",
+      "sha256": "20ff33926d8d65bc2b1122d9e1afbe5511b6c155fd0c416cf726e9653cd649ab"
     },
     "OceanicFuture": {
-      "brotliSha256": "5ce1afa714e2c44c6f997ee57112cb186a8f32745d7bbedd00f3a36b1aab29b0",
-      "compressedSha256": "8de0eab7e4b477986da946a01933133ef1d509fb8f3ebad6de5f3dbbcceac52a",
-      "sha256": "ab51835a623305f3c6eb8b1cef7411313d69429d0c9b4887c43a511ea05ea558"
+      "brotliSha256": "63be88261e4ca557a4800a544ff623f84baa21c38b780b50dcc2d55b3f949ac5",
+      "compressedSha256": "2bd276415c067f098fb0f17244ab64ae5430c6153b565a1e2193af4f6d69492c",
+      "sha256": "fbf720b9e073d1b5a909003fabb8453b3720d2a8a11bf434e5537cd6364f2a5a"
     },
     "PostModernEra": {
-      "brotliSha256": "237e6c2a5ae2a53e66e6f4c50704e0fa629e0420b66ffe6a0c11226bb363a38a",
-      "compressedSha256": "93bdb1a068c8fb66429720b02d6c03025c732b77257a3e92720636bf928ef24a",
-      "sha256": "efe9c2ec237e4e109a5b1f9c2c1a096adbaffe269b8b4464ba2e96233187b875"
+      "brotliSha256": "928f60ae0ddb6ecba0d4f7688577046364b6d2ba1ac7b06a785ec4de3aef5973",
+      "compressedSha256": "0c620e7f2d2f3460ae6d1af296839a07b78a71ad0cf6ad7b9adf6075282f2c0e",
+      "sha256": "f3d13fab074c8589e18fe27901297d85d56f2fad9a82dc61c7cd2aa5b015cfd0"
     },
     "ProgressiveEra": {
-      "brotliSha256": "3235d264d89e7e0df5f778d7d04e22fa58d0ddbf751d5948f6dbdce1fccaa50a",
-      "compressedSha256": "520282d3ccac4cf62fe68ba298c1bdbad9411d68a3eb62515ee583e9bca99d83",
-      "sha256": "51282209b94f2eea60feff188d3960ad6fb5e48af22f250f14c2d36fb3e8dd13"
+      "brotliSha256": "5707e57a1418a2df26d50b39108affd53ddae0705b8c894129e30075e294b36d",
+      "compressedSha256": "00267d923cb690b4a7a69f3c8e0cec19473d6e97ce9fa6a453b7d10c0a5497e6",
+      "sha256": "dc984aefc3f8f1d7b698cf32ac8fb56affe6710ac0bae5feef4a289f998903c5"
     },
     "SpaceAgeAsteroidBelt": {
-      "brotliSha256": "a3ea78d4be9cafeb0d564409a2e18c98e9ee6ac94258d9ee11100f647656da01",
-      "compressedSha256": "56f2cfbae7222e6601f270c8b628a0467ef0665cd9dbd2b2d1e5d6c34218cd5c",
-      "sha256": "42d21d94090726b55155eaa537c4401ce0c68bca2bef1554177f3388152aec22"
+      "brotliSha256": "f34dc451427513d3a074a106fb67213b148a06e291af775c102e6247408dfd6c",
+      "compressedSha256": "e549d050a234f46a1447caf2fd5188e86f6ecd661c89b22152ff34067dc2ed73",
+      "sha256": "3fc1b5216d1c6fe2c2449f268451d01338b5d389db2fb5307cf909c1b78715b0"
     },
     "SpaceAgeJupiterMoon": {
-      "brotliSha256": "c72711145959915d305a072c54498d978972c0c539bab0b72b4343208cc5756a",
-      "compressedSha256": "6be79d47979fe06e40bb0d46b7cc4cd0c87d943f42b557c0f767a83571df0f25",
-      "sha256": "f63c1d1de58b91c7df2313350dbaf11b6f85bf594f70c261735b1ffd4ae09df3"
+      "brotliSha256": "3f6ba4cda41c6f3504f82257462cb0e19398c5b1a9c0609d8612170dd0e2a18a",
+      "compressedSha256": "1029ec312eefef35c960ca66a14502280345997113d65bfc968fb9a860b84ba9",
+      "sha256": "be42f9cb564109f63ea016c7ee294e1cd7cba793eaa702e126c0f5de8fbc0876"
     },
     "SpaceAgeMars": {
-      "brotliSha256": "d69fbe11af23c21827fdb09a42c9b360c03f6b4ece8f77efb095f9c24405ec5f",
-      "compressedSha256": "e0ec6fe381f7ba93bc0ff0f9512cbc7c4fdc0b5cf8549b0f41b0794c5685b346",
-      "sha256": "38ebb9bda9b9a76af3c08b2f4499f7bd1aa17e381dc164601fa923f67c14f458"
+      "brotliSha256": "67de6ac49ae3e67819915e3c1cd688a7b232d911b0c70862749f20518941f99a",
+      "compressedSha256": "11cbc94bf05b6515c18d5117f377369e4ec45c5a1712d6ccc13ba6f398fd7c33",
+      "sha256": "b0fc433620b0bebd059f9d091925a1aba9c14aca4c971ace445383bd87bfaca0"
     },
     "SpaceAgeSpaceHub": {
-      "brotliSha256": "92072ce97d7bf91db7ed60497b73d18aeef3ac68c82609ce670893beaf1e41d3",
-      "compressedSha256": "86ee0f9273048bb7b7dfb576d2e6f860f78109160e25b8af30c3165fead41a91",
-      "sha256": "6b88906dbda544d1672e332e377cae56098a9087902b00cab38aab37ffc43e61"
+      "brotliSha256": "f5e5b78a65c3a7cff2837f18b6a536f7f51a80f11cd0cf807c7f410989059394",
+      "compressedSha256": "2a258b628f354bb1f77896cc5ea641786d54779dbd7e137807af6edd3cb9c9bd",
+      "sha256": "47099cf5dcce6817ceb019a8604c8eb19a6cd14efc7b01eb0903d1c317387783"
     },
     "SpaceAgeTitan": {
-      "brotliSha256": "051120a0162d9bc689cdc0108d1ca6ed3b2b681b3b390eb6ac5a465097020de4",
-      "compressedSha256": "f4bb60e179e792844a21af19be0f50c2fde425ee94ccebec60e03c7f55d749c8",
-      "sha256": "eb417a7ec530484a4c69dbf4cbbd15dc17603c1d005e7f0362a07872adfa2393"
+      "brotliSha256": "5e6c3daf317623b79c2c2e058a05e6daa3d98928e024afe4df603b294e91b39f",
+      "compressedSha256": "671c68be003409d4981adb3b391f16cc386014b63c3e9cde880ea9fb1d9d01df",
+      "sha256": "594c25ab368b0919550a9a7c7aee816cdde1a92b7b741ee320fcd4422298f2f9"
     },
     "SpaceAgeVenus": {
-      "brotliSha256": "2f7ab6afab8def8e27e37588829d4802183cdf4b18a31c7d1e2b6e26ce6767ec",
-      "compressedSha256": "74d4bf51dc7a7baf26433b9710d4ac6efe7d6a0a3f9eabaff185ab1782f4f74f",
-      "sha256": "eb982dfa38f643999b0a502dae9f146b7b7a5c3a5360bcd0c90a7b3588c46011"
+      "brotliSha256": "594884916b30c6e8cc6d74ae27843b24ab6cfdf6e9430ba723d50109ee7b346b",
+      "compressedSha256": "c7e019ece35ce151ed83f96cc116823d1743d0b7f88008c2f11adb39983849ee",
+      "sha256": "3ec5fac1ecf56a3bb198307f0ba933ff9e7ef7af6391fda8d12789fd5b4f6bb4"
     },
     "StellarAgeDiscovery": {
-      "brotliSha256": "be439ac170aca8436b2b63a9df0cb0b5aba43946da077785b878f4c5a4b5d225",
-      "compressedSha256": "2a90f17128d801b8bca02dc12fb433941efb5fcad3ad8043ba79d19ada121768",
-      "sha256": "708ded5320232bcdb5c21ef2137d95bf5db615b8d7f9de12c32b2640540a1deb"
+      "brotliSha256": "d04a3b6f54399a10dc77e0e22faeaa0cb1472e4544a0560652bb85ade1e04579",
+      "compressedSha256": "9ccaebddccf3042e599a08aab3927a2e9d504621959e0c31f1c3ef02c0fcddca",
+      "sha256": "1befcc3de656509653f7970cf2fd8b89696a7f30e71a4d0d6bf35e97f40adfb2"
     },
     "StoneAge": {
-      "brotliSha256": "b9635c66b2964913a2815807144558b2525e9b0037e8a1c29304fe949d7dadad",
-      "compressedSha256": "050aed38d38b4f4acecf544eeb0da2c5aa646bc0660bf336e196b274e70eb1d3",
-      "sha256": "e26c5634c951b60779874ce7fa3ca75c1fd6773ab242597fc18006ae7e582c4e"
+      "brotliSha256": "18a99d194741cbea91976490a77d060c15d1b1f491fa0defcbcb93f363a9e9d3",
+      "compressedSha256": "97b0bacf991aff1c087073d06480346e7d71195068b88c8543d8083345819224",
+      "sha256": "51a834b100426d6b18d5ef074acea5d366582c11fb6a3180479690fcb5656a7d"
     },
     "TomorrowEra": {
-      "brotliSha256": "e2083b8498135d24de8fddbb637b09e14cd788c7a9a2c097323fc4487bfc64ec",
-      "compressedSha256": "38a589771dfab9cfddb9394c11d89d4a25cde627aaf942167b1b70922170e37f",
-      "sha256": "e2ff8638b5c71e8d48f96804928f4a4d47638a4291f43ea5d20717d0da66f9e2"
+      "brotliSha256": "c75633f6b50f1050bc4e8943c6dfdcf756a9b3ee0750409fa9bcf58df57ccf9d",
+      "compressedSha256": "91da2125e4e2b3c6d8278b9ec2ec60681ad02ce8135ff75a539e97779d3abf78",
+      "sha256": "f20199cc2e4877d3693da95047f24b4b63aff20d98594128f967413a8b379475"
     },
     "VirtualFuture": {
-      "brotliSha256": "a3c5ba92df4b002cdc0af8bc165139e4d3410246def2e331c5b560809c38258b",
-      "compressedSha256": "9f1b71b61410cd28ac6e8abfbb7cfedb03118d19df4df5e98059c9a59b6ffbdc",
-      "sha256": "f3ae0843cbe605ded37d4ddf2ce07db015ce0cf0acf4386d576b2ca68e914cb7"
+      "brotliSha256": "11da84458f1e32fb8d77f8dca19d360f3a6422f399c7fc6ac0770aeb1bd8c15a",
+      "compressedSha256": "27144d9cbb996680ddf1323935db31c0c5c5de4cd36d38a82a4f6449410fd611",
+      "sha256": "3b9b35057b157f6a1f93fcc468e149df6e27737a6692412abe65df48b8a9b2ce"
     }
   },
   "cityAgeAssets": {
     "ArcticFuture": {
-      "brotliSha256": "6c4059ab9c865b3232d4000cb56a7887e12c6ae6044568176204de516f19b9d9",
-      "compressedSha256": "fc6a28ea3277024ac7f35e0f61911573d8db62f046949bf4c9bf533416b35213",
-      "sha256": "adaefb9100d6bb8a17ca79f11d5e5d973703cb3593b160cec95b33a3422ad934"
+      "brotliSha256": "70ab3050f76ba9cc93a8c279043d70e5d64db92eb5b9288c8159d159e926b28b",
+      "compressedSha256": "fad6b6fcc14977fc0017db7c24ddb81b6ccb4bf2a2f88e53afdd6b13082a9575",
+      "sha256": "0c94b341dff6052175cbfc0eecfc0b948380d29ed260202128f7e6e4d4013f66"
     },
     "BronzeAge": {
-      "brotliSha256": "4104199d388c76d9b85a27ed82d3eca9bd9440ca4f8dfb8d2507969612977ca4",
-      "compressedSha256": "56fa741a677fd9ce31b8eeebf7552e7f401f4e231a86d00bdaad67f1318a1869",
-      "sha256": "276be0d7c8e0b7f657e5fc6a3d85691b2e550d2c9822c00be01f192631e3be23"
+      "brotliSha256": "ca8f022b0e231ba419c49d3f6fe4e69a71e941c53d358cb349e85bff436f78dc",
+      "compressedSha256": "52284c183bb6548f2708771d19119307a2ce6088974373003ce2ab89ba158c99",
+      "sha256": "6a464a35a8442cf477c9ef5c4819b2a5b24ce226176374c4702de7315566b5b9"
     },
     "ColonialAge": {
-      "brotliSha256": "0a1f790e4c56a35b55300031e56272f5e0675286dfc002a69f3f983f78d57a86",
-      "compressedSha256": "13642f02331df3f64b350746f8e38c698a21606f820fc00fdad5d60b4191ab58",
-      "sha256": "0385e73ac3e050de1f747ce3032363ceec1882d134aef4ec50429c5066dc860f"
+      "brotliSha256": "ae1f75c49b605eeaa7844a402b83cfdec3b8414ebb6f7cedcf6181f081651248",
+      "compressedSha256": "fd86d0f394881e40237886d7e7397c64de8b8cf7eba9525c7e9b11ffd8644565",
+      "sha256": "288d771e4e8152dbecf6dbd5ade4227142a2057dade5a115528a11d092bc7164"
     },
     "ContemporaryEra": {
-      "brotliSha256": "5cbf6a5c0f50006bc2907074604f9fbaf904ab6efc55b75be018f118630baedd",
-      "compressedSha256": "411d64b7af8c00cf6ae1a4f55d2d4bf1f7f20892c0a601b92faf356c41482ab8",
-      "sha256": "89d32dc4fe3c177e363ffb4c5d558f0ac4cb22e2de5235e8d298de7bd4da0459"
+      "brotliSha256": "5fe67c986bde23d89c39737a4062dd36b42a1bdfbb8d0add375a10e92e2ced6c",
+      "compressedSha256": "7d84d62fa84e0ba0d09a06918a372d6524fdbd693b03d00e75037ab0d9657ab5",
+      "sha256": "c232df711257ad8289d7fc78b3e7105cfeadf24f61a1b54d3696ebd2a7d595da"
     },
     "EarlyMiddleAge": {
-      "brotliSha256": "5240c9344e47d42308b19e990eac09cad4b0bf0fe61949861e0b89a4b47ec720",
-      "compressedSha256": "0671f7bc5d6944f481c703bc7ef916599d896d8b9ee68bbfd0a86f23a721df94",
-      "sha256": "82abb5d2e454566a548564fc146be57e913f479b8c8b74ae3ded616f6618ec45"
+      "brotliSha256": "ed137a7c4e5dfabd044d04085c1595371ddcb5078bc0c93906260250a7f91afc",
+      "compressedSha256": "f618fc2fe0ad628373b874997b1df73892c8d1c14c0e9557fc3b9eda6c55b43e",
+      "sha256": "56493b095907229f4cf570b5fe69046b600a365d070987fe8d4581fde8ddf608"
     },
     "FutureEra": {
-      "brotliSha256": "31d80f867852f2adcc61494b7f8729885a3f01c5a27d1a08aa590d6b6b6e0c43",
-      "compressedSha256": "148e70d9d42b6846e98623d8297a795b8ef64cc350d4955c5eb8c02bca7c3dcc",
-      "sha256": "9a5c38af2c166cdd1a7549872a7a4b9ec7319aa614d49018126b93b9ee19e83d"
+      "brotliSha256": "8f0e573f6156c5d1b139ebf9f1fa3e9e7505700a4eb070fa787016858da546aa",
+      "compressedSha256": "29eff3a6e5afaa6c62f8f4a9cafb690a29e87dcd895fe323664f1b9a95d0cb3a",
+      "sha256": "7ee1b336ff493ab7ec7020b719bdea591bcaf95b178e1d66d09181c9e2e5e1b5"
     },
     "HighMiddleAge": {
-      "brotliSha256": "4258b66d2cfd336762323a2b0607b3f5a33cd51f42ceaa98f8ce3d249591d486",
-      "compressedSha256": "2c458960e9d847b4fb40862b77330c18e4281bbbddf93e6ce90e5ab6f173c3c9",
-      "sha256": "d507953b441dee267184c3eaaee0b982080d70b08b447cbd4ec44fd90f0c07a3"
+      "brotliSha256": "0dc944607868788ed60e53fecaf9111f4a2f837afa511cf6a2ef839671448059",
+      "compressedSha256": "02f240ddfc84f4a9a74ec0d12c299ed451636aea58ec650148355a0514c24193",
+      "sha256": "87a6649fa7cb28cc887dda68deef032a0d30853d8ad9e94341c64c1744af6e7a"
     },
     "IndustrialAge": {
-      "brotliSha256": "e2d5c736bf9eeded031e48b9bffd5524fddb1a7f4aa7e531f604168184e57d5f",
-      "compressedSha256": "00285486885a38cf1edfa97a197853ea662b162fb3bc2613b9a78a4dd6584f60",
-      "sha256": "375ed360cfdecc68bba4b1acadb9285571c2a488ba653f09cf28b3e3af899db6"
+      "brotliSha256": "0b9bb6d53c4a8eb9dbc8e19ef35d65b3b4bf7642e2225ad57d2e06613319382a",
+      "compressedSha256": "1fe1fa8cf90b1d344db7662f6c1bfb33ed8276a3eceaf29d6abc29fcb3ec13e3",
+      "sha256": "febba3d07307eb0cb53cf083a47dcf4c11b1dacfc73ba7053dbc862381ed2470"
     },
     "IronAge": {
-      "brotliSha256": "13c124fc57eb07cac000bec75f94d23d4f4b3f2614cdfac18756be3f3d4d624c",
-      "compressedSha256": "21d69119e2cc8a9b16197cbd973bd89485d0955deb5a50ab2f1bad15d106e8ad",
-      "sha256": "800a4850769a403dbf234a39d0966e45fa27c86db30d22c5b1b5efb247e3da6b"
+      "brotliSha256": "16a5f7e2362475a783ae7199f1e7a37835fc283985603a0b52f4a06a486a05fc",
+      "compressedSha256": "9870232c5080a7c7dabf5f17544402b3ca29c81c4f35ac7d2461727d06719413",
+      "sha256": "8561f817a67ef33e9a784bd44af816f25968ce7002a404c7335677d44d54115e"
     },
     "LateMiddleAge": {
-      "brotliSha256": "447f98c3744e5dbd2fae3d5d87c433499037c8a8afe1fa395efc1ddcbec134cf",
-      "compressedSha256": "d47713f3f2f1e4bd0b96175c7ec14e819d06fc40b8444c23aaf1a2a8bc753839",
-      "sha256": "0104112abc1d6bb8636569c690653203a44a5314bf44b6ebdab6572a519ad80d"
+      "brotliSha256": "5eefb93a991441aab269abe4cb49d70196fe9ce37e9591d95d1ac99bb94f9d5d",
+      "compressedSha256": "235a8710508427261dcf8002e64ee48c697737bacedb76664a911c56a6ed9d99",
+      "sha256": "444444ad19cbc92368ed316b221ff2bc6c9469d7f4969111f43ecc964b8457e2"
     },
     "ModernEra": {
-      "brotliSha256": "0591219b5e848fb3de43455f0eaeed8f9e37a8ba4394fb79135e83db0358c22f",
-      "compressedSha256": "c3431f5ce58f0a65e4e1a127c2e4fa85789a9a4a51583b03c67587abc7ebd9f8",
-      "sha256": "4b019a3b65bdf1baf02ebb90b0068c1f5ab2db8a48ea6e9483602c8c9f3d8f8a"
+      "brotliSha256": "0ead62702fe36efa84c39d6d175e90951f15c61ab9d77f8f251eba7eebfb86ec",
+      "compressedSha256": "644fffc7f611505e5d14938193dc1494809243e58009250bb534e9bb3ea17610",
+      "sha256": "1f0d7dbc2392567eff17599834708d1491ae76e585cfa18d896d44cd32bc9fb6"
     },
     "OceanicFuture": {
-      "brotliSha256": "53efe099a1f8bb343d063ec2d270738ef4f155187d489ee8274d8260b8191fc2",
-      "compressedSha256": "d3c9143060586b1c9bc45f586af9494d14503e336626417c4e22fcaba4d6d3a3",
-      "sha256": "39a37da0df0d3e3082f86126735c5bd11ab317fb873538d44e911d532a1d6377"
+      "brotliSha256": "09f1d885ba0d29efe8cbee86985297363cf7ffc8dde89950d2482468c157670c",
+      "compressedSha256": "36586a9c69d363995e5f494b70ab149f0c686bade150f1dbfa8c4dc6284316d4",
+      "sha256": "d5fdbebbfd2c07d257a1f06585d97a16ce19f5e57043462e163db8520e534d1d"
     },
     "PostModernEra": {
-      "brotliSha256": "0112f0e58742e68303dcf1c4631fe928b83260108d00c35b60152537494b04ab",
-      "compressedSha256": "0f66b335d2fc412a51415328096ed22fb6b961ca36c6b8fe87d8ea0885881505",
-      "sha256": "d30ea22d4fc0e436f024159498668384fbfd76a44ae6e99a97511b4995afc1a0"
+      "brotliSha256": "f0b0d4533cb0a161616057edcab6e83214b00d78469443b5905f3902c74527cb",
+      "compressedSha256": "9904eb141f9272834abd005f7d6b63544d3a8642849b8a9deafe8b8b6dd9ef53",
+      "sha256": "47957a1fbf96c6e9594f486d9c630731237604e590d2f39941b672ff9f9ca568"
     },
     "ProgressiveEra": {
-      "brotliSha256": "938a2d2f025256004decd5458b1564a9abb266e13bd260896abafdf078396192",
-      "compressedSha256": "d81c19b44c7355a4080999ed52466794a3ff70e18801b19d44d29eb57556082b",
-      "sha256": "6a6b43c046844c7f398a2372eccb85e1d6db5dc8531c41abe9c85d36a89878c2"
+      "brotliSha256": "55a7544c15d0fb545c601250e80230624391903da5538f8c4044cef445748af3",
+      "compressedSha256": "bfc600c0bbf1d3a350ebc4b6277b103d0ede3601bc9d54b857949fb5f02441c4",
+      "sha256": "bb5b9cd50a1fee15c376dcb727051af86d02b3eed8bc0a39538c35a162867d5a"
     },
     "SpaceAgeAsteroidBelt": {
-      "brotliSha256": "a3cb727e01578106f0ce93fa70d9a87b2ab385e83146d62db90c2da811fb64a0",
-      "compressedSha256": "745cba37b07a3562a079fc3e87edd5b1a3296316a3ae0eb90621cac04a8bf811",
-      "sha256": "f3f3ac0be7aa1a646f2af1d741ae1e2362d870549658e17aedbf22f5ec689790"
+      "brotliSha256": "80dafcbdd00ead4ec1d01a5f1e27c16108dce74079d77aeb7431007cd973244c",
+      "compressedSha256": "b0d4d436ae746cb32d9466cbf5fcc70a540eb449a890ca64d718bafb73cf8e86",
+      "sha256": "bdc672eb219b994201a6fc092f9f16573a963027f3cb84106dfdeb29b0479ded"
     },
     "SpaceAgeJupiterMoon": {
-      "brotliSha256": "fedd72fd8a9810524844e624873aae596c7ce1190aaf1756046a2283b7b0bafb",
-      "compressedSha256": "0df78d20f8feb18ff61d557b835c49833b7575b76b3afddfbce8356207808081",
-      "sha256": "ecb7a5fd72903070ddeb593a13fcdaa00ecb839f97aaa391a89af1679de0abb5"
+      "brotliSha256": "fc3450bcd836a75835805d1bbf829914b51fbf2574fa5a6815e7b2ed648f9042",
+      "compressedSha256": "e49f5a6edf90e5f6594862c4769ae975a887c52a4e7d12927814de806298883f",
+      "sha256": "54a202bc1e3f72122703bdd58806b4b2919db2efa48a5269f84daf67048fe7e0"
     },
     "SpaceAgeMars": {
-      "brotliSha256": "3c6ecb4d0d4cff200a41be8bac12a01ebcc7459a6352ce70464b6863f258042f",
-      "compressedSha256": "60235c67a896218bfc86eec8f02c9df352d06612dc2dd32fb7d30b36db765be8",
-      "sha256": "f40d60eb501bf04e6e876097f0ac94d8c44d8d059049945b80c8b64b646391d8"
+      "brotliSha256": "e3bc599ae8562041155fb1d2037c679dfc0fa327d7890702104d98b0e862261f",
+      "compressedSha256": "bcf507acefa2050701de6ecf2e102f825ae35b572f7b43145781e4a1c65785d6",
+      "sha256": "92abde3fa951c2504fc18f1831f7cf218a2f28428025b3d85bdc55d20e9278c9"
     },
     "SpaceAgeSpaceHub": {
-      "brotliSha256": "d72291f2577b8deafb33ba1f5dbc0f4e28124e56180255fb903d3f1de47da11e",
-      "compressedSha256": "afc0d47c3f11a53957b88b27f081b7eb4e94a591880a2683c49247dfeafb5917",
-      "sha256": "db8ea7354d96fe9d25d1bad8e06a479775e0191a0ca9d9fabb55347847f3a6c7"
+      "brotliSha256": "f8fb43770fa71ba35ff3c8b25f856e0a62cbfc8777c809e615201854acb0353a",
+      "compressedSha256": "63abfc4ad8fa60c3d5324a60d5cf53eb6d90a5cda052b3538ff176c6003a0d0c",
+      "sha256": "428562f05137ede8daf7f1ce01aa697424f55498ccf58bc1586fcecc23c3787a"
     },
     "SpaceAgeTitan": {
-      "brotliSha256": "d0960076f9e968136b6dadcb15d0d058e682cd544afec55a0493a82bd850ea07",
-      "compressedSha256": "4fa7135861f52967bc6328cf5e4266933524f32d50b36a798b177a50d18b4e6d",
-      "sha256": "2d031a78773382a75339e181ec093de4314b5d32d0a48e37264911bcfde38875"
+      "brotliSha256": "0920a68969f2867215e6074c3b609dd348d45bd71a753f19d76578203726639e",
+      "compressedSha256": "65883becc96cbba9b2aa3ec698720cb6d09d9f864264da767921b620c4620b97",
+      "sha256": "ed89f90bf8857f76a1c7de96cb4bbeecc785a4a18f8b454145b341cb69a8941c"
     },
     "SpaceAgeVenus": {
-      "brotliSha256": "9dab423cf3cf1dc4285ef45a4be77ec61f80c6a68e64546e31ef2c873c5aac6b",
-      "compressedSha256": "f6fe8423badb57899da63f7a65baee76cfd7d6d9a1df7537cdf9cc373381a114",
-      "sha256": "c7ef69de46a7a8812f5d233bfed1087a158af7399b52915dc62f2868aeb7d0c8"
+      "brotliSha256": "896e0f9ba1ac4263673321024b11dd96492fda5673faac13ab107b55a148b226",
+      "compressedSha256": "546ed2ce0cc448e2732909785e19a5b4694435afb3fb3f7a6339b8e1ccf3cc58",
+      "sha256": "6c1f2d73fd592382ffd3facefc3f2ee546225818d6dd8fa57d2fe707055b0d02"
     },
     "StellarAgeDiscovery": {
-      "brotliSha256": "48a2a2bf7c8bce1cc8941f90368ee9d442b3faa687a4cce391b3ba11f4207778",
-      "compressedSha256": "40e25b01238b3b0f0270650bb8d944a048bfb76ad8852657c3597a2e4afc30fe",
-      "sha256": "f04a995ffb34a5e642664b823ed15b15bd273d8790ada0df03f2d41a8d9e01af"
+      "brotliSha256": "be1a95687004ff63381f804eeb108a12746cd13b3da19425266beab26bdcb9e3",
+      "compressedSha256": "fb277581e5a9dcd81bf95c4bcb70fffdd15892254aac9fda81d6cf12628b965c",
+      "sha256": "0f24a2b2ca26d5fffc1762a2e5e174b871942af98a2d7a6ef92ac733124f1279"
     },
     "StoneAge": {
-      "brotliSha256": "da5791a8bb30961c73765a8acd61a79140da9aeaf08c007f85c83df4a829d617",
-      "compressedSha256": "6f056248a54db3a44ef277e3836db8d31cc0ebda427114dc70ff25a090b50e1f",
-      "sha256": "96e9758f81591c2365fa88579a8feb80c0654119f46ee829157958ab1283c807"
+      "brotliSha256": "8a3a9d9aaf29bf069d93b9db6a14dd5e5e9dcc85eb37bdc57f42b88537204717",
+      "compressedSha256": "d6fb5963926ca8063bb9faa69686dbbcb50c474837410fd5cf27d4a854e130e1",
+      "sha256": "0a04e7fcea09c072c6f37cf860647436cb00809be83c833aa8aff073749dba8c"
     },
     "TomorrowEra": {
-      "brotliSha256": "3957ce74a7a4df2045c6c5c9a0575836e6c6abdb2fa50e8b049f125009c89c88",
-      "compressedSha256": "9d1de8c1ebdcba58315cc63f1ebd5cf804dcdc06a818d23d4fde1561771a4571",
-      "sha256": "ef2752b0fd87ea0373cdd4d351c33467d2bbfbb639271b518b3bfc1bf0dd6735"
+      "brotliSha256": "1aa1b6d90545dd305f26959a9bee680e77633c92e823a64db48ae07455c7b1b5",
+      "compressedSha256": "caef0c30fb90cc69d124874b522dafc55288cf356aaed7bc81fb66ed51891611",
+      "sha256": "33359ce2716a457d0b06ea3fc383ae10deb7692ea58c7dd425389e6298232c40"
     },
     "VirtualFuture": {
-      "brotliSha256": "79814eae2061719c05eb4d2af2028141c6b35287f7bfe7d58624ac2c12db6b15",
-      "compressedSha256": "0198e564a7472f4e4d5a38ab8f2396ac8061cfaccc9e16083c6615fa77fc7f6b",
-      "sha256": "72f44d0b197ba6b2a7307dd49d7798faebc9e7b59a8776a72ffcd0761c0187ff"
+      "brotliSha256": "4db12a97f7502f874ff45e562dbdd85adf25472c1ed587e350508d0cd098003a",
+      "compressedSha256": "42358de42d55cd166d4db265d125cfe0030dc1f9677d79690ef407e7e764451d",
+      "sha256": "ec92230d4bc0732c3a81fd8287555ce8a915850e43d9424710962cce25d958bd"
     }
   },
-  "coreBrotliSha256": "d97ea4dcf53647c608744e45c04b2a5cc3d599b692ea14b4eb67fd8209eb15d3",
-  "coreCompressedSha256": "2bfb04d5e838dff537d0f9e4f7c6acf1d5b7acbd5a9a1f10d872b63e0a4a8531",
-  "coreSha256": "7ae6ce796e059fc3ac27ef9fc1aabb9c68303572e2b47e3c116fd6c8d0816633",
-  "dataVersion": "c4104bc26ef6",
-  "eventCategoryReviewsSha256": "6c1a0e21fa1f5a5f10cbbacc0b31205dad0f72536faf3740ded683a0dce5961b",
-  "exporterSha256": "8ba19bb787980adb9239703b262ae5fcd66be84ceedebdd3f88041723811354e",
-  "modelSha256": "0a51726a1893bb51a93d1d5b99f8141fc8cc782cb1d5d67ca45b3e44440a450b",
-  "modelVersion": "1.0.64",
-  "schemaVersion": 9,
-  "source": "input/ref/zpwd-ref",
-  "sourceSha256": "0fbe9a14c5016005eab31bec715df89a71f1a8971c862288e8ffa1bba803e0f1"
+  "coreBrotliSha256": "d0f21fd0e22a042c374bb535e1be0bb312817ad95082aaf73296619c4934fe1a",
+  "coreCompressedSha256": "d4ffd683d1a7e9581ac3939a518bfddfb00be7eae70ef93b844c837cdc55967d",
+  "coreSha256": "daae920a83074362e3bc4d9b964308d01fb47d195ec973bdd20ede4f646e029f",
+  "dataVersion": "27c37c456d57",
+  "eventCategoryReviewsSha256": "9604a5859b0079a5f005647e706e00dc884fe12ee18e68ea1b8fc3a811ee3633",
+  "exporterSha256": "0f5a4b848f63b4abebdae5bf63a78662766e4bb6abb6dea447010a6dc656f8b3",
+  "modelSha256": "65c6ab026475c7c1a06fccf00f3672269ce3b73299e9794302cb602a57ef32bd",
+  "modelVersion": "1.0.66",
+  "schemaVersion": 10,
+  "source": "input/ref/zpwd-11302026",
+  "sourceSha256": "a594a1cf76480a19b5738ec1e655eba67b2da9d0a5f05a8dbaee38fb190086af"
 }
