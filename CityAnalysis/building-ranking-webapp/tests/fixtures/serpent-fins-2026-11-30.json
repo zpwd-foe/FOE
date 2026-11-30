@@ -9,6 +9,7 @@
           "placement": {"size": {"x": 2, "y": 2}},
           "rankingPoints": {"typeFactor": 1, "specialFactor": 2},
           "chain": {
+            "chainId": "serpent_statue",
             "config": {
               "bonuses": [
                 {
@@ -20,6 +21,22 @@
               ]
             }
           }
+        }
+      }
+    },
+    "W_MultiAge_Expedition22c": {
+      "name": "Feathered Serpent Statue - Lv. 3",
+      "components": {
+        "AllAge": {
+          "chain": {"chainId": "serpent_statue", "config": {"restartsProductionOnChainChange": true}}
+        }
+      }
+    },
+    "W_MultiAge_Expedition22fPlatinum": {
+      "name": "Platinum Feathered Serpent Statue",
+      "components": {
+        "AllAge": {
+          "chain": {"chainId": "serpent_statue", "config": {"restartsProductionOnChainChange": true}}
         }
       }
     }

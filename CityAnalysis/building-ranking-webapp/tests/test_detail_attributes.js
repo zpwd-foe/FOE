@@ -3,10 +3,23 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const { dashboard } = require("./helpers/dashboard.js");
 
 const source = fs.readFileSync(path.join(__dirname, "../src/app.js"), "utf8");
 const data = require("../data/ranking-core.json");
 const constants = data.constants;
+
+test("chain notes name the required building, preserve alternative parents and distinguish production", () => {
+  const { app } = dashboard();
+  const note = (entityId, detailed = false, selectedAge = "SpaceAgeJupiterMoon") =>
+    app.chainBonusNote({ entityId, selectedAge }, detailed);
+  assert.match(note("W_MultiAge_CUP22D2"), /chain boost and bonus production apply only when this building is chained to Gentiana Windmill or a compatible upgrade/);
+  assert.match(note("W_MultiAge_CUP22D2", true), /Gentiana Windmill, Azalea Windmill, Bougainvillea Windmill, or Wisteria Windmill/);
+  assert.match(note("W_MultiAge_CUP20E1"), /Hippodrome Carceres or Hippodrome Sphendone/);
+  assert.match(note("W_MultiAge_Expedition22Feathers"), /Bonus production applies only when this building is chained to Feathered Serpent Statue/);
+  assert.equal(note("W_MultiAge_Expedition22fPlatinum"), "");
+  assert.equal(note("W_MultiAge_WILD23B1", false, "StoneAge"), "");
+});
 
 function appFunctions(first, next) {
   const start = source.indexOf(`function ${first}(`);

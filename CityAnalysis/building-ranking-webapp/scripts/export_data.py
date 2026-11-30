@@ -24,7 +24,7 @@ import building_ranking_model as model  # noqa: E402
 DEFAULT_AGE = "SpaceAgeJupiterMoon"
 DATA_PREFIX = "window.FOE_BUILDING_RANKING_DATA = "
 # Increment when the serialized website payload shape or semantics change.
-EXPORT_SCHEMA_VERSION = 9
+EXPORT_SCHEMA_VERSION = 10
 BROTLI_QUALITY = 11
 EVENT_CATEGORY_REVIEWS_FILE = os.path.join(
     PROJECT_ROOT, "building-ranking-webapp", "config", "event-category-reviews.json"
@@ -291,6 +291,36 @@ def fragment_reward_index(records_by_age: Dict[str, List[Dict[str, Any]]]) -> Di
 
 def unit_production_index(records_by_age: Dict[str, List[Dict[str, Any]]]) -> Dict[str, Dict[str, Any]]:
     return age_variant_index(records_by_age, "unit_production", list)
+
+
+def chain_parent_index(entities: Dict[str, Any]) -> Dict[str, Dict[str, List[str]]]:
+    """Group the chain's main buildings and named upgrades by the reference's chain ID."""
+    groups: Dict[str, Dict[str, set[str]]] = {}
+    for entity in entities.values():
+        components = entity.get("components") if isinstance(entity, dict) else None
+        if not isinstance(components, dict) or not entity.get("name"):
+            continue
+        for component in components.values():
+            chain = component.get("chain") if isinstance(component, dict) else None
+            if not isinstance(chain, dict) or not chain.get("chainId"):
+                continue
+            config = chain.get("config")
+            if not isinstance(config, dict) or not config.get("restartsProductionOnChainChange"):
+                continue
+            names = groups.setdefault(chain["chainId"], {"leveled": set(), "named": set()})
+            level = model.leveled_building_name(entity["name"])
+            if level:
+                names["leveled"].add(level[0])
+            else:
+                names["named"].add(entity["name"])
+
+    return {
+        chain_id: {
+            "parents": sorted(names["leveled"] or names["named"]),
+            "variants": sorted(names["named"] - names["leveled"]) if names["leveled"] else [],
+        }
+        for chain_id, names in groups.items()
+    }
 
 
 def attr_metadata(attr_keys: List[str]) -> Dict[str, Dict[str, Any]]:
@@ -605,6 +635,8 @@ def main(check_only: bool = False) -> None:
         "kitProductionByEntity": kit_production_index(city_records_by_age),
         "unitProductionByEntity": unit_production_index(city_records_by_age),
         "fragmentRewardsByEntity": fragment_reward_index(city_records_by_age),
+        "chainParents": chain_parent_index(entities),
+        "chainBonusesByEntity": age_variant_index(city_records_by_age, "chain_bonus", dict),
         "attrKeys": attr_keys,
         "attrs": attr_metadata(attr_keys),
         "constants": {

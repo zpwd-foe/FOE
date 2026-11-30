@@ -52,6 +52,28 @@ class ExportAssetTests(unittest.TestCase):
         attrs = export_data.record_payload(records[0])["attrs"]
         self.assertEqual(attrs["boost_att_boost_attacker_all"], 55)
         self.assertEqual(attrs["boost_def_boost_attacker_all"], 55)
+        self.assertEqual(records[0]["chain_bonus"], {"chainId": "serpent_statue", "boost": True, "production": False})
+        self.assertEqual(export_data.chain_parent_index(entities)["serpent_statue"], {
+            "parents": ["Feathered Serpent Statue"], "variants": ["Platinum Feathered Serpent Statue"],
+        })
+
+    def test_chain_notes_cover_real_parents_and_age_specific_bonuses(self) -> None:
+        core = json.loads((WEBAPP_ROOT / "data/ranking-core.json").read_text(encoding="utf-8"))
+        parents = core["chainParents"]
+        bonuses = core["chainBonusesByEntity"]
+        for entry in bonuses.values():
+            for bonus in [entry["default"], *entry.get("overrides", {}).values()]:
+                if bonus:
+                    self.assertTrue(parents[bonus["chainId"]]["parents"])
+        self.assertEqual(parents["hippodrome"]["parents"], ["Hippodrome Carceres", "Hippodrome Sphendone"])
+        self.assertEqual(parents["guild_battlegrounds_iridescent_garden"]["parents"], ["The Great Elephant"])
+        self.assertEqual(bonuses["W_MultiAge_CUP22D2"]["default"], {
+            "chainId": "gentiana_windmill", "boost": True, "production": True,
+        })
+        bamboo = "W_MultiAge_WILD23B1"
+        self.assertEqual(self.age_variant(bonuses, bamboo, "StoneAge", {}), {})
+        self.assertEqual(self.age_variant(bonuses, bamboo, "SpaceAgeJupiterMoon", {})["chainId"], "panda_reserve")
+        self.assertNotIn("W_MultiAge_Expedition22fPlatinum", bonuses)
 
     def test_core_and_every_age_have_matching_json_gzip_and_brotli(self) -> None:
         data_dir = WEBAPP_ROOT / "data"

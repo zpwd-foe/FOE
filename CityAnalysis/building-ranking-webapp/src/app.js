@@ -2,6 +2,7 @@ const DATA = window.FOE_BUILDING_RANKING_DATA;
 const ALL_CATEGORIES = "All Building Categories";
 const PRESET_PROFILES_ENABLED = false;
 const MAX_STRENGTH_BADGES = 6;
+const CHAIN_PARENT_LIST = new Intl.ListFormat("en", { type: "disjunction" });
 const SEARCH_MODE_BUILDING = "building";
 const SEARCH_MODE_FRAGMENT = "fragment";
 const SEARCH_MODE_PRODUCTION = "production";
@@ -1107,6 +1108,20 @@ function fragmentRewardsForRecord(record) {
   return ageVariantForRecord(DATA.fragmentRewardsByEntity, record, []);
 }
 
+function chainBonusNote(record, includeVariants = false) {
+  const bonus = ageVariantForRecord(DATA.chainBonusesByEntity, record, {});
+  const chain = DATA.chainParents?.[bonus.chainId];
+  if (!chain?.parents?.length) return "";
+  const subject = bonus.boost && bonus.production ? "The chain boost and bonus production apply"
+    : bonus.boost ? "The chain boost applies" : "Bonus production applies";
+  const targets = [...chain.parents];
+  if (chain.variants.length) {
+    if (includeVariants) targets.push(...chain.variants);
+    else targets.push("a compatible upgrade");
+  }
+  return `<p class="chain-bonus-note">${subject} only when this building is chained to ${escapeHtml(CHAIN_PARENT_LIST.format(targets))}.</p>`;
+}
+
 function normalizeSearchText(value) {
   return String(value ?? "")
     .normalize("NFKD")
@@ -1743,6 +1758,7 @@ function renderTable(rows) {
         <td>
           <div class="building-name">${escapeHtml(row.record.name)}</div>
           <div class="building-meta">${escapeHtml(displayCategoryLabel(row.record.category))}</div>
+          ${chainBonusNote(row.record)}
           ${fragmentMatch}
           ${productionMatch}
         </td>
@@ -2001,6 +2017,7 @@ function renderCompare() {
     return `
       <div class="compare-card">
         <h3>${escapeHtml(row.record.name)}</h3>
+        ${chainBonusNote(row.record, true)}
         <dl class="metric-list">
           <div><dt>Rank</dt><dd>${row.rank}</dd></div>
           <div><dt>Score</dt><dd>${fmt(row.score)}</dd></div>
@@ -2554,6 +2571,7 @@ function openDetail(rowKey, focusClose = true, returnFocus = null) {
   el.detailContent.innerHTML = `
     <h2 class="detail-title" id="detailTitle">${escapeHtml(row.record.name)}</h2>
     <p class="detail-subtitle">${escapeHtml(displayCategoryLabel(row.record.category))}</p>
+    ${chainBonusNote(row.record, true)}
     <div class="detail-grid">
       <div class="detail-stat"><span>Rank</span><strong>${row.rank}</strong></div>
       <div class="detail-stat"><span>Score</span><strong>${fmt(row.score)}</strong></div>

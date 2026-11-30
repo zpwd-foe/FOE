@@ -92,7 +92,7 @@ XLSX_MAIN_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 XLSX_REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 PACKAGE_REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
 # Increment this version before each pushed code change to this workbook generator.
-WORKBOOK_VERSION = "1.0.65"
+WORKBOOK_VERSION = "1.0.66"
 DEFAULT_ESTIMATED_FP_PRODUCTION = 30000.0
 DEFAULT_ESTIMATED_GOODS_PRODUCTION = 20000.0
 DEFAULT_ESTIMATED_SPECIAL_GOODS_PRODUCTION = 120.0
@@ -1634,6 +1634,28 @@ def selected_components(entity: Dict[str, Any], era: str) -> List[Tuple[str, Dic
         if isinstance(component, dict):
             out.append((key, component))
     return out
+
+
+def chain_bonus_for_age(entity: Dict[str, Any], era: str) -> Dict[str, Any]:
+    chain_id = ""
+    has_boost = False
+    has_production = False
+    for _, component in selected_components(entity, era):
+        chain = component.get("chain", {})
+        if not isinstance(chain, dict) or not chain.get("chainId"):
+            continue
+        config = chain.get("config")
+        bonuses = config.get("bonuses") if isinstance(config, dict) else None
+        if not isinstance(bonuses, list):
+            continue
+        for bonus in bonuses:
+            if isinstance(bonus, dict) and (bonus.get("boosts") or bonus.get("productions")):
+                chain_id = chain["chainId"]
+                has_boost = has_boost or bool(bonus.get("boosts"))
+                has_production = has_production or bool(bonus.get("productions"))
+    if not chain_id:
+        return {}
+    return {"chainId": chain_id, "boost": has_boost, "production": has_production}
 
 
 def native_era(entity: Dict[str, Any]) -> Optional[str]:
@@ -3274,25 +3296,22 @@ def extract_attributes(entity: Dict[str, Any], era: str, area: Optional[int]) ->
 
 
 LEVEL_PATTERNS = (
-    re.compile(r"^\s*(?:lv\.?|level)\s*(\d+)\s*[-:]\s*(.+)$", re.IGNORECASE),
-    re.compile(r"^(.+?)\s*[-:]\s*(?:lv\.?|level)\s*(\d+)\s*$", re.IGNORECASE),
+    re.compile(r"^\s*(?:lv\.?|level)\s*(?P<level>\d+)\s*[-:]\s*(?P<name>.+)$", re.IGNORECASE),
+    re.compile(r"^(?P<name>.+?)\s*[-:]\s*(?:lv\.?|level)\s*(?P<level>\d+)\s*$", re.IGNORECASE),
 )
 
 
-def leveled_building_key(name: str) -> Optional[Tuple[str, int]]:
+def leveled_building_name(name: str) -> Optional[Tuple[str, int]]:
     for pattern in LEVEL_PATTERNS:
         match = pattern.match(name)
-        if not match:
-            continue
-        if match.re.pattern.startswith("^\\s*"):
-            level = int(match.group(1))
-            base_name = match.group(2)
-        else:
-            base_name = match.group(1)
-            level = int(match.group(2))
-        key = re.sub(r"\s+", " ", base_name).strip().casefold()
-        return key, level
+        if match:
+            return " ".join(match["name"].split()), int(match["level"])
     return None
+
+
+def leveled_building_key(name: str) -> Optional[Tuple[str, int]]:
+    level = leveled_building_name(name)
+    return (level[0].casefold(), level[1]) if level else None
 
 
 def highest_level_records(records: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -3364,6 +3383,7 @@ def collect_records(
         records.append(
             {
                 "entity_id": entity_id,
+                "chain_bonus": chain_bonus_for_age(entity, era),
                 "name": entity.get("name", entity_id),
                 "type": entity.get("type", ""),
                 "selected_age": era,
