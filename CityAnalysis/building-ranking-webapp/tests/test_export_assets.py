@@ -38,11 +38,20 @@ class ExportAssetTests(unittest.TestCase):
         overrides = entry.get("overrides", {})
         return overrides.get(age, entry.get("default", fallback))
 
-    def test_default_age_is_space_age_venus(self) -> None:
+    def test_default_age_is_space_age_jupiter_moon(self) -> None:
         data_dir = WEBAPP_ROOT / "data"
         core = json.loads((data_dir / "ranking-core.json").read_text(encoding="utf-8"))
 
-        self.assertEqual(core["metadata"]["defaultAge"], "SpaceAgeVenus")
+        self.assertEqual(core["metadata"]["defaultAge"], "SpaceAgeJupiterMoon")
+
+    def test_chain_only_combat_bonus_reaches_ranking_records(self) -> None:
+        fixture = WEBAPP_ROOT / "tests" / "fixtures" / "serpent-fins-2026-11-30.json"
+        entities = export_data.model.load_payload(str(fixture))["CityEntities"]
+        records, _ = export_data.model.collect_records(entities, "SpaceAgeJupiterMoon", False)
+        self.assertEqual(len(records), 1)
+        attrs = export_data.record_payload(records[0])["attrs"]
+        self.assertEqual(attrs["boost_att_boost_attacker_all"], 55)
+        self.assertEqual(attrs["boost_def_boost_attacker_all"], 55)
 
     def test_core_and_every_age_have_matching_json_gzip_and_brotli(self) -> None:
         data_dir = WEBAPP_ROOT / "data"

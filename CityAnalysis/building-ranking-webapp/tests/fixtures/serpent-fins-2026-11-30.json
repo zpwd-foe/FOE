@@ -1,0 +1,27 @@
+{
+  "CityEntities": {
+    "W_MultiAge_Expedition22ScalesPlatinum": {
+      "id": "W_MultiAge_Expedition22ScalesPlatinum",
+      "name": "Platinum Serpent Fins",
+      "type": "decoration",
+      "components": {
+        "AllAge": {
+          "placement": {"size": {"x": 2, "y": 2}},
+          "rankingPoints": {"typeFactor": 1, "specialFactor": 2},
+          "chain": {
+            "config": {
+              "bonuses": [
+                {
+                  "level": 1,
+                  "boosts": [
+                    {"type": "att_def_boost_attacker", "value": 55, "targetedFeature": "all"}
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

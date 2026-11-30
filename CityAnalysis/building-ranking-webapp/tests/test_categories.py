@@ -25,7 +25,7 @@ class BuildingCategoryTests(unittest.TestCase):
             "Azalea Windmill",
             "Flower Trail",
             "Wheat Trail",
-            "Olive\u00a0Trail",
+            "Olive Trail",
             "Rocky Trail",
             "Ascended Golden Crops Feast",
             "Golden Crops Feast",
@@ -144,7 +144,10 @@ class BuildingCategoryTests(unittest.TestCase):
                 self.assertEqual(model.building_category_label("W_MultiAge_FUT99A1", name), category)
 
     def test_category_correction_validation_accepts_normalized_whitespace(self) -> None:
-        model.validate_building_category_corrections(self.correction_entities())
+        entities = self.correction_entities()
+        trail = next(entity for entity in entities.values() if entity["name"] == "Olive Trail")
+        trail["name"] = "Olive\u00a0Trail"
+        model.validate_building_category_corrections(entities)
 
     def test_upgrades_use_the_event_that_introduced_each_version(self) -> None:
         for case in EVENT_UPGRADE_CASES:

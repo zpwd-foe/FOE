@@ -21,7 +21,7 @@ if SCRIPT_DIR not in sys.path:
 
 import building_ranking_model as model  # noqa: E402
 
-DEFAULT_AGE = "SpaceAgeVenus"
+DEFAULT_AGE = "SpaceAgeJupiterMoon"
 DATA_PREFIX = "window.FOE_BUILDING_RANKING_DATA = "
 # Increment when the serialized website payload shape or semantics change.
 EXPORT_SCHEMA_VERSION = 9
@@ -510,7 +510,7 @@ def check_event_categories(category_records: List[Dict[str, Any]]) -> None:
 
 def compress_existing_data() -> None:
     paths = data_paths()
-    fingerprint = export_fingerprint(os.path.abspath(model.DEFAULT_REFERENCE))
+    fingerprint = export_fingerprint(os.path.realpath(model.DEFAULT_REFERENCE))
     try:
         with open(paths["state"], "r", encoding="utf-8") as handle:
             previous_state = json.load(handle)
@@ -524,7 +524,7 @@ def compress_existing_data() -> None:
     if os.path.exists(paths["legacyScript"]):
         _, data = read_wrapped_data(paths["legacyScript"])
         write_data_files(data)
-        write_export_state(export_fingerprint(os.path.abspath(model.DEFAULT_REFERENCE)))
+        write_export_state(fingerprint)
         return
 
     with open(paths["core"], "r", encoding="utf-8") as handle:
@@ -545,12 +545,12 @@ def compress_existing_data() -> None:
             _, age_gzip, age_brotli = compressed_json(age_payload)
             atomic_write(output_paths["compressed"], age_gzip, binary=True)
             atomic_write(output_paths["brotli"], age_brotli, binary=True)
-    write_export_state(export_fingerprint(os.path.abspath(model.DEFAULT_REFERENCE)))
+    write_export_state(fingerprint)
     print("Rebuilt Brotli and gzip core, ranking-age, and city-age assets from JSON.")
 
 
 def main(check_only: bool = False) -> None:
-    reference_file = os.path.abspath(model.DEFAULT_REFERENCE)
+    reference_file = os.path.realpath(model.DEFAULT_REFERENCE)
     fingerprint = export_fingerprint(reference_file)
     if not check_only and matching_export_state(fingerprint):
         print("Input, model, schema, and output hashes are unchanged; export skipped.")

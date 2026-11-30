@@ -92,7 +92,7 @@ XLSX_MAIN_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 XLSX_REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 PACKAGE_REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
 # Increment this version before each pushed code change to this workbook generator.
-WORKBOOK_VERSION = "1.0.64"
+WORKBOOK_VERSION = "1.0.65"
 DEFAULT_ESTIMATED_FP_PRODUCTION = 30000.0
 DEFAULT_ESTIMATED_GOODS_PRODUCTION = 20000.0
 DEFAULT_ESTIMATED_SPECIAL_GOODS_PRODUCTION = 120.0
@@ -3169,12 +3169,11 @@ def collect_boosts(attrs: Dict[str, float], entity: Dict[str, Any], era: str) ->
             boosts = boost_container.get("boosts")
         else:
             boosts = boost_container
-        if not isinstance(boosts, list):
-            continue
-        for boost in boosts:
-            if not isinstance(boost, dict):
-                continue
-            add_boost_attr(attrs, boost)
+        if isinstance(boosts, list):
+            for boost in boosts:
+                if isinstance(boost, dict):
+                    add_boost_attr(attrs, boost)
+
         chain = component.get("chain")
         if not isinstance(chain, dict):
             continue

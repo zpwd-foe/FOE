@@ -1,5 +1,124 @@
 [
   {
+    "category": "WIN 2026 Event Rewards",
+    "source": "https://support.innogames.com/kb/ForgeOfEmpires/en_DK/7027/Winter-Event-2026-Rewards",
+    "upgrades": [
+      {
+        "entityId": "W_MultiAge_WIN26A9",
+        "name": "Radiant Tidings Press Tower"
+      },
+      {
+        "entityId": "W_MultiAge_WIN26A10",
+        "name": "Gilded Tidings Press Tower"
+      },
+      {
+        "entityId": "W_MultiAge_WIN26A11",
+        "name": "Majestic Tidings Press Tower"
+      },
+      {
+        "entityId": "W_MultiAge_WIN26A12a",
+        "name": "Tidings Broadcasting Tower"
+      },
+      {
+        "entityId": "W_MultiAge_WIN26A12b",
+        "name": "Tidings Globe Tower"
+      }
+    ],
+    "originals": [
+      {
+        "entityId": "W_MultiAge_WIN26A8",
+        "name": "Tidings Press Tower - Lv. 8",
+        "category": "WIN 2026 Event Rewards"
+      }
+    ]
+  },
+  {
+    "category": "GE Rewards",
+    "source": "https://support.innogames.com/kb/ForgeOfEmpires/en_DK/4599",
+    "upgrades": [
+      {
+        "entityId": "W_MultiAge_Expedition22dSilver",
+        "name": "Silver Feathered Serpent Statue"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22eGold",
+        "name": "Gold Feathered Serpent Statue"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22fPlatinum",
+        "name": "Platinum Feathered Serpent Statue"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22FeathersSilver",
+        "name": "Silver Serpent Feathers"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22FeathersGold",
+        "name": "Gold Serpent Feathers"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22FeathersPlatinum",
+        "name": "Platinum Serpent Feathers"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22ScalesSilver",
+        "name": "Silver Serpent Fins"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22ScalesGold",
+        "name": "Gold Serpent Fins"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22ScalesPlatinum",
+        "name": "Platinum Serpent Fins"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22SpikesSilver",
+        "name": "Silver Serpent Spikes"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22SpikesGold",
+        "name": "Gold Serpent Spikes"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22SpikesPlatinum",
+        "name": "Platinum Serpent Spikes"
+      }
+    ],
+    "originals": [
+      {
+        "entityId": "W_MultiAge_Expedition22a",
+        "name": "Feathered Serpent Statue - Lv. 1",
+        "category": "GE Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22b",
+        "name": "Feathered Serpent Statue - Lv. 2",
+        "category": "GE Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22c",
+        "name": "Feathered Serpent Statue - Lv. 3",
+        "category": "GE Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22Feathers",
+        "name": "Serpent Feathers",
+        "category": "GE Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22Scales",
+        "name": "Serpent Fins",
+        "category": "GE Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_Expedition22Spikes",
+        "name": "Serpent Spikes",
+        "category": "GE Rewards"
+      }
+    ]
+  },
+  {
     "category": "HAL 2026 Event Rewards",
     "source": "https://support.innogames.com/kb/ForgeOfEmpires/en_DK/6984/Halloween-Event-2026-Rewards",
     "upgrades": [
@@ -63,6 +182,23 @@
         "entityId": "W_MultiAge_FallBonus21i",
         "name": "Golden Crops - Lv. 9",
         "category": "FALLBONUS 2021 Event Rewards"
+      }
+    ]
+  },
+  {
+    "category": "CARE 2026 Event Rewards",
+    "source": "https://support.innogames.com/kb/ForgeOfEmpires/en_DK/6933/Care-for-Tomorrow-Event-2026-Rewards",
+    "upgrades": [
+      {
+        "entityId": "W_MultiAge_CUP22D2",
+        "name": "Olive Trail"
+      }
+    ],
+    "originals": [
+      {
+        "entityId": "W_MultiAge_CUP22D1",
+        "name": "Olive Tree Path",
+        "category": "CUP 2022 Event Rewards"
       }
     ]
   },
