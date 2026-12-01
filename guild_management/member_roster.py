@@ -1,6 +1,7 @@
 """Validate the shared anniversary roster; never infer join dates from activity."""
 from __future__ import annotations
 
+import copy
 import datetime as dt
 import json
 import re
@@ -67,6 +68,12 @@ def validate_roster(payload: object, today: dt.date | None = None) -> dict:
         status = member.get("status")
         if status not in ("current", "former"):
             raise ValueError("Member status must be current or former.")
+        seat_reserved = member.get("seatReserved", False)
+        status_note = member.get("statusNote", "")
+        if type(seat_reserved) is not bool or (seat_reserved and status != "current"):
+            raise ValueError("A reserved seat must belong to a current roster member.")
+        if not isinstance(status_note, str) or len(status_note.strip()) > 300:
+            raise ValueError("Membership status notes must be text of at most 300 characters.")
         departed = member.get("departedOn")
         if departed is not None:
             if not isinstance(departed, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", departed):
@@ -80,6 +87,10 @@ def validate_roster(payload: object, today: dt.date | None = None) -> dict:
         if player_id:
             player_ids.add(player_id)
         entry = {"id": identity, "name": name.strip(), "playerId": player_id, "joinedOn": joined, "status": status}
+        if seat_reserved:
+            entry["seatReserved"] = True
+        if status_note.strip():
+            entry["statusNote"] = status_note.strip()
         if joined_may_be_earlier:
             entry["joinedOnMayBeEarlier"] = True
         if status == "former":
@@ -92,3 +103,21 @@ def validate_roster(payload: object, today: dt.date | None = None) -> dict:
 
 def read_roster(path: Path) -> dict:
     return validate_roster(json.loads(path.read_text(encoding="utf-8")))
+
+
+def preserve_reserved_entries(candidate: dict, existing: dict, overrides=()) -> dict:
+    """Keep complete reserved records unless leadership explicitly overrides them."""
+    protected = {
+        member["playerId"]: member
+        for member in existing["members"]
+        if member.get("seatReserved") and member["playerId"] not in overrides
+    }
+    result = copy.deepcopy(candidate)
+    seen = set()
+    for index, member in enumerate(result["members"]):
+        identity = member["playerId"]
+        if identity in protected:
+            result["members"][index] = copy.deepcopy(protected[identity])
+            seen.add(identity)
+    result["members"].extend(copy.deepcopy(member) for identity, member in protected.items() if identity not in seen)
+    return validate_roster(result)

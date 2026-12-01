@@ -545,7 +545,7 @@ def load_contribution_summary(data_source: Path = DEFAULT_CONTRIBUTION_DATA_SOUR
     producer_rows = []
     for rank, producer in enumerate(default_period["producers"][:10], start=1):
         share = int(producer["total"]) / max(int(default_period["total"]), 1) * 100
-        top_era = re.sub(r"^\d+\s*-\s*", "", str(producer["topEra"])) or "—"
+        top_era = re.sub(r"^\d+\s*-\s*", "", str(producer["topEra"])) or "-"
         name = html.escape(str(producer["name"]))
         producer_rows.append(
             f'<tr data-producer-id="{html.escape(str(producer["id"]), quote=True)}" tabindex="0" '
@@ -592,7 +592,7 @@ def load_contribution_summary(data_source: Path = DEFAULT_CONTRIBUTION_DATA_SOUR
             f"{'record' if int(default_period['recordCount']) == 1 else 'records'} available"
         ),
         "contribution_daily": f"{int(default_period['dailyAverage']):,}",
-        "contribution_leader": html.escape(str(leader["name"])) if leader else "—",
+        "contribution_leader": html.escape(str(leader["name"])) if leader else "-",
         "contribution_leader_total": (
             f"{int(leader['total']):,} goods contributed" if leader else "No contributions in this period"
         ),

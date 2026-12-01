@@ -257,7 +257,7 @@
     $("#production-total").textContent = fmt.format(period.total);
     $("#producer-count").textContent = fmt.format(period.producers.length);
     $("#daily-production").textContent = fmt.format(period.dailyAverage);
-    $("#leading-producer").textContent = leader ? leader.name : "—";
+    $("#leading-producer").textContent = leader ? leader.name : "-";
     $("#leading-producer-total").textContent = leader ? `${fmt.format(leader.total)} goods contributed` : "No contributions in this period";
     $("#production-coverage").textContent = `${periodLabel(period)} · ${plural(period.recordCount, "contribution record")} available`;
     updateLeaderEasterEgg(leader);
@@ -273,7 +273,7 @@
     const body = $("#producer-rows");
     body.innerHTML = visible.map((producer) => {
       const share = producer.total / Math.max(period.total, 1) * 100;
-      return `<tr data-producer-id="${escapeHtml(producer.id)}" tabindex="0" aria-label="Open contribution details for ${escapeHtml(producer.name)}"><td><span class="producer-rank">${rankById.get(String(producer.id))}</span></td><td><strong>${escapeHtml(producer.name)}</strong></td><td class="production-value">${fmt.format(producer.total)}</td><td>${share.toFixed(1)}%</td><td>${fmt.format(producer.count)}</td><td>${escapeHtml(producer.topEra ? eraName(producer.topEra) : "—")}</td></tr>`;
+      return `<tr data-producer-id="${escapeHtml(producer.id)}" tabindex="0" aria-label="Open contribution details for ${escapeHtml(producer.name)}"><td><span class="producer-rank">${rankById.get(String(producer.id))}</span></td><td><strong>${escapeHtml(producer.name)}</strong></td><td class="production-value">${fmt.format(producer.total)}</td><td>${share.toFixed(1)}%</td><td>${fmt.format(producer.count)}</td><td>${escapeHtml(producer.topEra ? eraName(producer.topEra) : "-")}</td></tr>`;
     }).join("");
     $("#producer-empty").hidden = visible.length > 0;
     body.querySelectorAll("[data-producer-id]").forEach((row) => {

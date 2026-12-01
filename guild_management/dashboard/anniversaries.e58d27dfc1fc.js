@@ -44,12 +44,12 @@
     });
     $("member-rows").innerHTML = rows.map(member => {
       const joinDateNote = member.joinedOn && member.joinedOnMayBeEarlier ? `<a class="join-date-reference" href="#join-date-footnote" aria-label="Join date footnote for ${escape(member.name)}" aria-describedby="join-date-footnote">*</a>` : "";
-      const identity = `<td><strong>${escape(member.name)}</strong>${member.tagline ? `<span class="member-tagline">${escape(member.tagline)}</span>` : ""}<span class="member-status">${member.status === "former" ? "Former member" : "Current member"}</span></td><td>${recordedDateHtml(member.joinedOn)}${joinDateNote}</td>`;
+      const identity = `<td><strong>${escape(member.name)}</strong>${member.tagline ? `<span class="member-tagline">${escape(member.tagline)}</span>` : ""}<span class="member-status">${escape(member.statusNote || (member.status === "former" ? "Former member" : "Current member"))}</span></td><td>${recordedDateHtml(member.joinedOn)}${joinDateNote}</td>`;
       if (member.status === "former") return `<tr>${identity}<td>${allMembers ? "Departed " : ""}${recordedDateHtml(member.departedOn)}</td></tr>`;
       const next = api.anniversary(member, today);
       const years = api.completedYears(member.joinedOn, today);
-      const yearsLabel = years === null ? "—" : years === 0 ? "Less than a year" : `${years} ${years === 1 ? "year" : "years"}`;
-      const nextHtml = next ? `${dateHtml(next.date)}<span class="member-status">${next.years} ${next.years === 1 ? "year" : "years"} · ${when(next.days)}</span>` : "—";
+      const yearsLabel = years === null ? "-" : years === 0 ? "Less than a year" : `${years} ${years === 1 ? "year" : "years"}`;
+      const nextHtml = next ? `${dateHtml(next.date)}<span class="member-status">${next.years} ${next.years === 1 ? "year" : "years"} · ${when(next.days)}</span>` : "-";
       if (allMembers) return `<tr>${identity}<td>${years !== null ? `<span>${yearsLabel} together</span>` : ""}<span class="member-status">Next anniversary: ${nextHtml}</span></td></tr>`;
       return `<tr>${identity}<td>${yearsLabel}</td><td>${nextHtml}</td></tr>`;
     }).join("") || (roster.members.length ? `<tr><td colspan="${columns.length}">No members match these filters.</td></tr>` : "");

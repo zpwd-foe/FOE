@@ -59,7 +59,7 @@
 
   function renderMessage() {
     promotionText = core.promotion(player.value, selectedBuilding, result);
-    message.textContent = promotionText || (result.status === 'ready' ? 'Enter your name to generate a message.' : '—');
+    message.textContent = promotionText || (result.status === 'ready' ? 'Enter your name to generate a message.' : '-');
     message.toggleAttribute('data-empty', !promotionText);
     copy.disabled = !promotionText;
     $('#copy-status').textContent = '';

@@ -4,7 +4,7 @@ import copy
 import datetime as dt
 import unittest
 
-from member_roster import foestats_membership_date, validate_roster
+from member_roster import foestats_membership_date, preserve_reserved_entries, validate_roster
 
 
 class FoestatsMembershipDateTests(unittest.TestCase):
@@ -38,6 +38,42 @@ class MemberRosterTests(unittest.TestCase):
     def test_unknown_date_stays_unknown(self) -> None:
         self.payload["members"][0]["joinedOn"] = None
         self.assertIsNone(validate_roster(self.payload, self.today)["members"][0]["joinedOn"])
+
+    def test_reserved_seat_and_public_status_survive_import(self) -> None:
+        member = self.payload["members"][0]
+        member.update(seatReserved=True, statusNote="🎓 Educational field trip", tagline="Original tagline")
+        clean = validate_roster(self.payload, self.today)["members"][0]
+        self.assertTrue(clean["seatReserved"])
+        self.assertEqual(clean["statusNote"], member["statusNote"])
+        self.assertEqual(clean["tagline"], member["tagline"])
+        member["status"] = "former"
+        with self.assertRaises(ValueError):
+            validate_roster(self.payload, self.today)
+
+    def test_invalid_reservations_and_status_notes_are_rejected(self) -> None:
+        for fields in ({"seatReserved": "yes"}, {"statusNote": 123}, {"statusNote": "x" * 301}):
+            with self.subTest(fields=fields), self.assertRaises(ValueError):
+                payload = copy.deepcopy(self.payload)
+                payload["members"][0].update(fields)
+                validate_roster(payload, self.today)
+
+    def test_reserved_record_survives_replacement_and_omission(self) -> None:
+        existing = copy.deepcopy(self.payload)
+        protected = existing["members"][0]
+        protected.update(seatReserved=True, statusNote="Field trip", tagline="Original tagline")
+        candidate = copy.deepcopy(self.payload)
+        candidate["members"][0].update(name="Source rename", status="former", departedOn="2026-10-20")
+        for incoming in (candidate, {**candidate, "members": []}):
+            with self.subTest(incoming=incoming):
+                result = preserve_reserved_entries(incoming, existing)
+                self.assertEqual(result["members"], existing["members"])
+        self.assertEqual(candidate["members"][0]["name"], "Source rename")
+
+    def test_reserved_record_changes_require_matching_explicit_override(self) -> None:
+        existing = copy.deepcopy(self.payload)
+        existing["members"][0].update(seatReserved=True, statusNote="Field trip")
+        self.assertTrue(preserve_reserved_entries(self.payload, existing, ["456"])["members"][0]["seatReserved"])
+        self.assertEqual(preserve_reserved_entries(self.payload, existing, ["123"]), self.payload)
 
     def test_invalid_and_future_dates_are_rejected(self) -> None:
         for value in ("2025-02-29", "2027-01-01", "2011-01-01", "2024-2-01", ""):

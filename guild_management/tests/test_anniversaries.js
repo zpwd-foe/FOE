@@ -4,6 +4,16 @@ const api = require("../site/assets/anniversaries-model.js");
 const member = (joinedOn, status = "current") => ({ id: "test-1", name: "Test member", playerId: "", joinedOn, status });
 const roster = members => ({ schemaVersion: 1, guildName: "Guardians of Elysium", timeZone: "America/New_York", members });
 
+test("reserved seats retain public status notes and anniversaries", () => {
+  const reserved = { ...member("2022-03-10"), seatReserved: true, statusNote: "🎓 Educational field trip", tagline: "Original tagline" };
+  const clean = api.validateRoster(roster([reserved]), "2026-11-30").members[0];
+  assert.deepEqual(clean, reserved);
+  assert.equal(api.anniversary(clean, "2026-11-30").date, "2027-03-10");
+  for (const fields of [{ status: "former" }, { seatReserved: "yes" }, { statusNote: 123 }, { statusNote: "x".repeat(301) }]) {
+    assert.throws(() => api.validateRoster(roster([{ ...reserved, ...fields }]), "2026-11-30"));
+  }
+});
+
 test("anniversary today is included and tomorrow remains one calendar day away", () => {
   assert.deepEqual(api.anniversary(member("2024-10-28"), "2026-10-28"), { date: "2026-10-28", years: 2, days: 0 });
   assert.equal(api.anniversary(member("2024-10-29"), "2026-10-28").days, 1);

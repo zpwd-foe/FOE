@@ -37,6 +37,10 @@
         if (joinedOn > today) throw new Error("A join date cannot be in the future.");
       }
       if (!["current", "former"].includes(member.status)) throw new Error("Member status must be current or former.");
+      const seatReserved = member.seatReserved ?? false;
+      const statusNote = member.statusNote ?? "";
+      if (typeof seatReserved !== "boolean" || (seatReserved && member.status !== "current")) throw new Error("A reserved seat must belong to a current roster member.");
+      if (typeof statusNote !== "string" || Array.from(statusNote.trim()).length > 300) throw new Error("Membership status notes must be text of at most 300 characters.");
       const departedOn = member.departedOn ?? null;
       if (departedOn !== null) {
         parts(departedOn);
@@ -45,7 +49,7 @@
       }
       ids.add(member.id);
       if (playerId) playerIds.add(playerId);
-      return { id: member.id, name: member.name.trim(), playerId, joinedOn, status: member.status, ...(joinedOnMayBeEarlier ? { joinedOnMayBeEarlier } : {}), ...(member.status === "former" ? { departedOn } : {}), ...(tagline.trim() ? { tagline: tagline.trim() } : {}) };
+      return { id: member.id, name: member.name.trim(), playerId, joinedOn, status: member.status, ...(seatReserved ? { seatReserved } : {}), ...(statusNote.trim() ? { statusNote: statusNote.trim() } : {}), ...(joinedOnMayBeEarlier ? { joinedOnMayBeEarlier } : {}), ...(member.status === "former" ? { departedOn } : {}), ...(tagline.trim() ? { tagline: tagline.trim() } : {}) };
     });
     return { schemaVersion: 1, guildName: payload.guildName, timeZone: payload.timeZone, members };
   }

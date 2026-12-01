@@ -615,6 +615,26 @@ Foestats snapshot. Guild leadership added Mealla (`17468393`) and cleared
 Robear’s tagline. Both members joined on 2026-11-23. The roster has 47 current
 members and four former members.
 
+On 2026-11-30, the roster was refreshed against Foestats data dated 2026-11-30.
+Octavius XV (`10230638`) was added with a join date of 2026-11-28. No new
+departures were found. The shared roster has 48 current members and four former
+members. Historical date differences caused by the retired Eastern conversion
+were reviewed and preserved under the existing date policy.
+
+Leadership reserved WeRBorg’s (`852268218`) seat during his educational field
+trip to Corner Bar. Keep him current with `seatReserved: true`, preserving his
+2022-03-10 join date and original tagline, even if a later source lists a
+departure. His approved `statusNote` is:
+“🎓 On an educational field trip to Corner Bar. His seat is saved, but GoE’s
+venison stew and two kinds of apple pie depend on his grades. No pressure,
+Borg; the forks are watching.” Preserve the reservation and note until leadership
+changes them; the note appears beneath his tagline in the roster.
+
+The importer preserves complete reserved entries, including Borg's, even if a
+candidate changes or omits them. Only an explicit user instruction permits
+`import_member_roster.py --override-reserved-seat 852268218 <reviewed-file>`
+to change his entry. Ordinary refresh or publish requests do not override it.
+
 Theoutdoorsman71 retains the recorded join date of 2019-06-22 with
 `joinedOnMayBeEarlier: true`. The date links to the footnote “Actual join
 date may be earlier than recorded.” Preserve this flag in future imports.
@@ -735,3 +755,11 @@ Example:
 --good-age-map    Optional Good->Age mapping CSV
 --dip-threshold   Threshold for low-stock goods list (default: 110000)
 ```
+
+### Text readability and punctuation
+
+Use 16px main body text and form inputs, with at least 14px for explanatory
+notes, descriptions, dates, and supporting text. Compact badges, chart labels,
+and decorative markers may use 12px. Membership notes use a 1.5 line height.
+Check desktop and mobile layouts after changes. Avoid em dashes in published
+text, including status notes and empty-value placeholders.

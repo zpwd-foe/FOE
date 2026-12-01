@@ -221,6 +221,13 @@
       "departedOn": "2026-11-02"
     },
     {
+      "id": "us24-10230638",
+      "name": "Octavius XV",
+      "playerId": "10230638",
+      "joinedOn": "2026-11-28",
+      "status": "current"
+    },
+    {
       "id": "us24-854415629",
       "name": "Oliveboy",
       "playerId": "854415629",
@@ -362,6 +369,8 @@
       "playerId": "852268218",
       "joinedOn": "2022-03-10",
       "status": "current",
+      "seatReserved": true,
+      "statusNote": "🎓 On an educational field trip to Corner Bar. His seat is saved, but GoE’s venison stew and two kinds of apple pie depend on his grades. No pressure, Borg; the forks are watching.",
       "tagline": "Resistance Is Futile"
     },
     {
@@ -377,7 +386,7 @@
       "playerId": "855340115",
       "joinedOn": "2024-07-23",
       "status": "current",
-      "tagline": "Zenobia—Perfect Warrior Demon😈"
+      "tagline": "Zenobia: Perfect Warrior Demon😈"
     }
   ]
 }

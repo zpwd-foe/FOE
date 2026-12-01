@@ -32,7 +32,7 @@ button, select, summary { cursor: pointer; }
 .site-header .guild-icon { width: 46px; height: 46px; display: block; object-fit: contain; border: 1px solid #b58a34; background: #102719; box-shadow: 0 0 0 2px rgba(181,138,52,.15); }
 .site-header .brand-copy { display: grid; line-height: 1.18; }
 .site-header .brand-copy strong { font-size: 16px; letter-spacing: .02em; }
-.site-header .brand-copy span { margin-top: 3px; color: #bcb8aa; font-size: 12px; }
+.site-header .brand-copy span { margin-top: 3px; color: #bcb8aa; font-size: 14px; }
 .main-nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .main-nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 9px 13px; color: #c8c5b9; text-decoration: none; font-size: 16px; font-weight: 700; }
 .main-nav a:hover, .main-nav a:focus-visible, .main-nav a[aria-current="page"] { color: #f8edce; background: rgba(181,138,52,.18); border-radius: 4px; }
@@ -120,7 +120,7 @@ table { width: 100%; border-collapse: collapse; font-size: 15px; color: var(--in
 caption { text-align: left; color: var(--muted); margin-bottom: 6px; }
 th, td { padding: 10px 5px; border-bottom: 1px solid var(--line); text-align: left; }
 footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; width: min(1180px, 90vw); margin: 0 auto; padding: 0 0 16px; color: var(--muted); font-size: 14px; }
-.tool-version { margin-left: auto; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tool-version { margin-left: auto; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 899px) {
   .steps { grid-template-columns: 1fr; padding: 18px; gap: 22px; }
   .steps > li { grid-column: 1; }
