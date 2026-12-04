@@ -23,7 +23,7 @@ class GuideDataTests(unittest.TestCase):
             with self.subTest(building=b['name']):
                 self.assertNotIn('screenshot', b)
                 self.assertEqual(b['levels'], list(range(1, 501 if b['gold'] else 201)))
-                self.assertEqual(len(b['levelData']), 300 if b['gold'] else 200)
+                self.assertEqual(len(b['levelData']), len(b['levels']))
                 for row in b['rows']:
                     self.assertEqual(len(row['values']), len(b['levels']))
                     self.assertEqual(row['coverage'], sum(v is not None for v in row['values']))
@@ -45,32 +45,23 @@ class GuideDataTests(unittest.TestCase):
         self.assertEqual(BUILDINGS['BG']['rows'][0]['values'][200], 75)
         self.assertEqual(BUILDINGS['SoZ']['levelData'][149][:2], [77623, 2235390])
 
-    def test_unpublished_unlock_costs_are_explicit_without_changing_source_values(self):
-        pending = {sheet: b for sheet, b in BUILDINGS.items() if b.get('pendingUnlockCosts')}
-        self.assertEqual(set(pending), {'CENT', 'HYD', 'PEG', 'Cat', 'SW'})
-        for b in pending.values():
-            self.assertFalse(b['gold'])
-            self.assertEqual(b['pendingUnlockCosts']['fields'], [4, 5, 6])
-            self.assertEqual(b['pendingUnlockCosts']['fromLevel'], 11)
-            self.assertTrue(b['pendingUnlockCosts']['source'].startswith('https://support.innogames.com/'))
-            self.assertTrue(all(row[field] is None for row in b['levelData'] for field in [4, 5, 6]))
+    def test_unlock_costs_include_only_the_resources_named_in_each_sheet(self):
+        for sheet, coins, supplies, goods in [('CENT', 4000000, None, 80), ('HYD', 5000000, None, 100),
+                                              ('PEG', 3000000, None, 60), ('Cat', None, None, 150),
+                                              ('SW', None, 4000000, 125)]:
+            b = BUILDINGS[sheet]
+            self.assertNotIn('pendingUnlockCosts', b)
+            row = dict(zip(DATA['levelFields'], b['levelData'][10]))
+            self.assertEqual((row['coins'], row['supplies'], row['goodsEach']), (coins, supplies, goods))
 
-    def test_gold_unlock_resource_rule_has_explicit_provenance(self):
-        affected = [b for b in BUILDINGS.values() if b['gold'] and b['sourceSheet'] != 'SHS']
-        self.assertEqual(len(affected), 20)
-        for b in BUILDINGS.values():
-            confirmations = b['costSource'].get('confirmedUnlockRanges', [])
-            if b not in affected:
-                self.assertEqual(confirmations, [], b['name'])
-                continue
-            confirmation, = confirmations
-            self.assertEqual(confirmation['fields'], ['coinsSupplies', 'medals'])
-            self.assertEqual((confirmation['fromLevel'], confirmation['toLevel'], confirmation['value']), (10, 100, 0))
-            self.assertEqual(confirmation['date'], '2026-10-28')
-            self.assertIn('User confirmed', confirmation['reason'])
-            for level in range(10, 101):
-                self.assertEqual(b['levelData'][level - 1][4:6], [0, 0], (b['name'], level))
-            self.assertTrue(all(value > 0 for value in b['levelData'][100][4:6]), b['name'])
+    def test_detail_costs_and_reward_error_are_traceable(self):
+        shs = BUILDINGS['SHS']
+        self.assertEqual(shs['levelData'][101][:7], [419150, 21797875, 1, 1, 8942400, 8942400, 25300])
+        self.assertIn('400 levels', shs['costSource']['note'])
+        self.assertIn('BP', shs['costSource']['blueprintNote'])
+        cdm = BUILDINGS['CdM']
+        self.assertEqual(cdm['costSource']['derivedReward'], {'cell':'N5', 'level':1, 'rank':2, 'value':4})
+        self.assertEqual(cdm['levelData'][0][8], 4)
 
     def test_percent_units_and_charges(self):
         self.assertEqual(BUILDINGS['CF']['rows'][2]['values'][100], 5)
@@ -123,21 +114,22 @@ class GuideDataTests(unittest.TestCase):
                     self.assertEqual(record[12:14], [None, None])
 
     @unittest.skipUnless(DEFAULT_SOURCE.exists(), 'Raw authoring workbook is not required for deployment')
-    def test_unlock_costs_match_original_workbook_and_confirmations(self):
+    def test_every_fp_resource_and_rank_matches_the_public_building_sheet(self):
         self.assertEqual(hashlib.sha256(DEFAULT_SOURCE.read_bytes()).hexdigest(), DATA['source']['sha256'])
         sheets = read_workbook(DEFAULT_SOURCE)
         for b in BUILDINGS.values():
             cells = sheets[b['sourceSheet']]
-            resource_labels = ['Copper Sets', 'Gold Sets', 'Coins / Supplies', 'Medals', 'Goods (each)']
-            for field, label in enumerate(resource_labels, 2):
-                header = next((address for address, value in cells.items()
-                               if re.fullmatch(r'[A-Z]+4', address) and value == label), None)
-                column = header[:-1] if header else None
-                for level, record in enumerate(b['levelData'], 1):
-                    expected = numeric(cells, f'{column}{level+4}') if column else None
-                    if b['gold'] and b['sourceSheet'] != 'SHS' and field in (4, 5) and 10 <= level <= 100:
-                        expected = 0
-                    self.assertEqual(record[field], expected, (b['name'], label, level))
+            headers = {v.lower(): k[:-1] for k,v in cells.items() if re.fullmatch(r'[A-Z]+4', k)}
+            ranks = {v.lower(): k[:-1] for k,v in cells.items() if re.fullmatch(r'[A-Z]+3', k) and re.fullmatch(r'P[1-7]', v)}
+            fields = {'fp': 'D', 'copperSets': headers['copper sets'], 'goldSets': headers.get('gold sets'),
+                      'coins': headers.get('coins', headers.get('coins / supplies')),
+                      'supplies': headers.get('supplies', headers.get('coins / supplies')),
+                      'goodsEach': headers.get('goods (each)'), 'medals': headers.get('medals'), **ranks}
+            for level, record in enumerate(b['levelData'], 1):
+                for field, column in fields.items():
+                    address = f'{column}{level+4}'
+                    expected = 4 if (b['sourceSheet'], address, cells.get(address)) == ('CdM', 'N5', '#ERROR!') else numeric(cells, address)
+                    self.assertEqual(record[DATA['levelFields'].index(field)], expected, (b['name'], level, field))
 
 
 if __name__ == '__main__':

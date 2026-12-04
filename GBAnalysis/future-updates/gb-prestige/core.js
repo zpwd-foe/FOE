@@ -20,7 +20,7 @@
   const clamp = (value, min, max) => Math.max(min, Math.min(max, Math.round(value)));
   function rangeSum(building, field, from, to) {
     if (from >= to) return null;
-    const resource = field >= 3 && field <= 6;
+    const resource = (field >= 3 && field <= 6) || field === 16;
     const firstProvided = resource ? building.levelData.findIndex(row => finite(row[field])) : -1;
     const pendingStart = building.pendingUnlockCosts?.fields.includes(field)
       ? building.pendingUnlockCosts.fromLevel : null;
@@ -30,16 +30,22 @@
     let total = 0;
     for (let level = from + 1; level <= to; level++) {
       if (resource && (level < unlockStart || (!building.gold && firstProvided < 0 && pendingStart === null))) continue;
-      const value = building.levelData[level - 1]?.[field];
+      const record = building.levelData[level - 1];
+      const value = record?.[field];
+      // Placement uses a Copper set. The next blueprint unlock is level 11.
+      if (field === 2 && level >= 2 && level <= 10 && record && value === null) continue;
       if (!finite(value)) return null;
       total += value;
     }
     return total;
   }
   function upgrade(building, from, to) {
+    const coins = rangeSum(building, 4, from, to);
+    // Older records stored a single amount for both resources.
+    const supplies = building.levelData[0]?.length > 16 ? rangeSum(building, 16, from, to) : coins;
     return { valid: from < to, fp: rangeSum(building, 0, from, to),
       copperSets: rangeSum(building, 2, from, to), goldSets: rangeSum(building, 3, from, to),
-      coinsSupplies: rangeSum(building, 4, from, to), medals: rangeSum(building, 5, from, to),
+      coins, supplies, coinsSupplies: coins === supplies ? coins : null, medals: rangeSum(building, 5, from, to),
       goodsEach: rangeSum(building, 6, from, to), previousFP: rangeSum(building, 14, from, to) };
   }
   function levelFunding(building, level) {

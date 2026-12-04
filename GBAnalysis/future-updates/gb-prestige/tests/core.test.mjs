@@ -24,9 +24,9 @@ test('per-level funding rounds each position at 1.9x before subtracting contribu
   assert.equal(funding.total,1410);
   assert.equal(funding.multiplier,1.9);
   assert.equal(funding.positions,5);
-  assert.deepEqual(Array.from(funding.contributions),[625,312,105,27,6]);
-  assert.equal(funding.contributionTotal,1075);
-  assert.equal(funding.priming,335);
+  assert.deepEqual(Array.from(funding.contributions),[625,312,105,27,8]);
+  assert.equal(funding.contributionTotal,1077);
+  assert.equal(funding.priming,333);
 });
 
 test('Gold funding switches to 1.2x at 101 while Copper-only funding remains 1.9x through 200',()=>{
@@ -35,13 +35,13 @@ test('Gold funding switches to 1.2x at 101 while Copper-only funding remains 1.9
   const firstGold=core.levelFunding(gold,101);
   assert.equal(firstGold.multiplier,1.2);
   assert.equal(firstGold.positions,7);
-  assert.deepEqual(Array.from(firstGold.contributions),[504,252,84,20,4,1,0]);
-  assert.equal(firstGold.contributionTotal,865);
-  assert.equal(firstGold.priming,3944);
+  assert.deepEqual(Array.from(firstGold.contributions),[504,252,84,20,5,2,0]);
+  assert.equal(firstGold.contributionTotal,867);
+  assert.equal(firstGold.priming,3942);
   assert.equal(core.levelFunding(copper,101).multiplier,1.9);
   assert.equal(core.levelFunding(copper,101).positions,5);
-  assert.equal(core.levelFunding(copper,101).priming,3437);
-  assert.equal(core.levelFunding(copper,200).priming,70684);
+  assert.equal(core.levelFunding(copper,101).priming,3439);
+  assert.equal(core.levelFunding(copper,200).priming,70710);
   assert.equal(core.levelFunding(building('SHS'),100).multiplier,1.9);
   assert.equal(core.levelFunding(building('SHS'),101).multiplier,1.2);
 });
@@ -61,7 +61,7 @@ test('per-level funding includes all seven Gold positions and preserves missing 
   assert.equal(core.levelFunding(gold,101).contributionTotal,226);
   gold.levelData[100][0]=100;
   assert.equal(core.levelFunding(gold,101).priming,0);
-  for(const level of [0,-1,1.5,301])assert.equal(core.levelFunding(gold,level).priming,null);
+  for(const level of [0,-1,1.5,501])assert.equal(core.levelFunding(gold,level).priming,null);
 });
 
 test('funding covers every supplied level with the correct building-specific tier rule',()=>{
@@ -78,16 +78,21 @@ test('funding covers every supplied level with the correct building-specific tie
       count++;
     }
   }
-  assert.equal(count,11900);
+  assert.equal(count,16100);
 });
 
-test('boosts above the cost coverage remain usable without fabricating funding',()=>{
+test('Gold costs, funding and cumulative upgrades extend through 500 while pre-update comparisons can end earlier',()=>{
   const arc=building('Arc'),gold=arc.rows.find(row=>row.tier==='Gold');
   assert.equal(core.sample(gold,500).value,40);
   assert.equal(core.sample(gold,500).kind,'available');
-  assert.equal(core.upgrade(arc,300,500).fp,null);
-  assert.equal(core.levelFunding(arc,500).total,null);
-  assert.equal(core.levelFunding(arc,500).priming,null);
+  assert.equal(core.upgrade(arc,300,500).fp,725012350);
+  assert.equal(core.upgrade(arc,300,500).previousFP,null);
+  assert.equal(core.levelFunding(arc,500).total,10201847);
+  assert.equal(core.levelFunding(arc,500).priming,9589736);
+  assert.equal(core.upgrade(arc,300,301).copperSets,16);
+  assert.equal(core.upgrade(arc,400,401).goldSets,11);
+  assert.equal(core.upgrade(building('BG'),200,300).copperSets,800);
+  assert.equal(core.upgrade(arc,0,100).copperSets,91);
   assert.equal(core.levelFunding(arc,300).total,arc.levelData[299][0]);
 });
 
@@ -105,7 +110,7 @@ test('20 Gold buildings start coin, supply and medal unlock costs at level 101',
   const affected=data.buildings.filter(b=>b.gold&&b.sourceSheet!=='SHS');
   assert.equal(affected.length,20);
   for(const b of affected){
-    for(const field of ['coinsSupplies','medals']){
+    for(const field of ['coins','supplies','medals']){
       for(const [from,to] of [[0,9],[9,10],[10,11],[99,100],[0,100],[50,100]]){
         assert.equal(core.upgrade(b,from,to)[field],0,`${b.name}, ${from} → ${to}, ${field}`);
       }
@@ -125,11 +130,11 @@ test('SHS retains its Copper unlock costs and includes the destination level',()
   assert.equal(core.upgrade(shs,10,11).goodsEach,275);
   assert.equal(core.upgrade(shs,50,100).goodsEach,900625);
   assert.equal(core.upgrade(shs,100,101).goodsEach,25025);
-  assert.equal(core.upgrade(shs,101,102).goodsEach,138);
-  assert.equal(core.upgrade(shs,50,150).goodsEach,986508);
-  assert.equal(core.upgrade(shs,100,150).goodsEach,85883);
-  assert.equal(core.upgrade(shs,50,150).coinsSupplies,444499036);
-  assert.equal(core.upgrade(shs,50,150).medals,385836481);
+  assert.equal(core.upgrade(shs,101,102).goodsEach,25300);
+  assert.equal(core.upgrade(shs,50,150).goodsEach,2488750);
+  assert.equal(core.upgrade(shs,100,150).goodsEach,1588125);
+  assert.equal(core.upgrade(shs,50,150).coinsSupplies,879660000);
+  assert.equal(core.upgrade(shs,50,150).medals,879660000);
   assert.equal(core.upgrade(shs,99,100).coinsSupplies,8748000);
   assert.equal(core.upgrade(shs,99,100).medals,8748000);
   assert.equal(core.upgrade(shs,100,101).coinsSupplies,8845200);
@@ -146,46 +151,39 @@ test('missing Copper unlock resources are not skipped after their first required
   assert.equal(core.upgrade(shs,74,75).goodsEach,0);
 });
 
-test('unpublished Copper resource costs stay unavailable without hiding confirmed costs',()=>{
-  for(const sheet of ['CENT','HYD','PEG','Cat','SW']){
+test('Copper-only unlocks distinguish coins, supplies and goods at levels 11–200',()=>{
+  for(const [sheet,coins,supplies,goods] of [
+    ['CENT',4000000,0,80],['HYD',5000000,0,100],['PEG',3000000,0,60],
+    ['Cat',0,0,150],['SW',0,4000000,125]
+  ]){
     const b=building(sheet);
-    for(const field of [4,5,6]){
-      assert.equal(core.rangeSum(b,field,0,10),0,`${sheet}: no level unlock before 11`);
-      for(const [from,to] of [[10,11],[50,100],[50,150],[199,200]]){
-        assert.equal(core.rangeSum(b,field,from,to),null,`${sheet}: unknown resource ${field}`);
-      }
+    for(const [from,to,units] of [[0,10,0],[10,11,1],[10,12,3],[199,200,190]]){
+      const cost=core.upgrade(b,from,to);
+      assert.deepEqual([cost.coins,cost.supplies,cost.goodsEach,cost.medals],
+        [coins*units,supplies*units,goods*units,0],sheet);
     }
-    const cost=core.upgrade(b,50,150);
-    assert.ok(cost.fp>0);
-    assert.ok(cost.copperSets>0);
-    assert.equal(cost.goldSets,0);
-  }
-  for(const b of data.buildings.filter(b=>!b.gold&&!b.pendingUnlockCosts)){
-    for(const field of [4,5,6])assert.equal(core.rangeSum(b,field,50,150),0,b.name);
   }
 });
 
-test('newly supplied resource values override TBA while missing levels still block a total',()=>{
-  const b=structuredClone(building('Cat'));
-  for(const field of [4,5,6]){
-    b.levelData[10][field]=0;
-    b.levelData[11][field]=125;
-    assert.equal(core.rangeSum(b,field,10,11),0);
-    assert.equal(core.rangeSum(b,field,10,12),125);
-    assert.equal(core.rangeSum(b,field,10,13),null);
-  }
+test('a missing required supply amount does not affect the independent coin and goods totals',()=>{
+  const b=structuredClone(building('SW'));
+  b.levelData[11][16]=null;
+  const cost=core.upgrade(b,10,12);
+  assert.deepEqual([cost.coins,cost.supplies,cost.goodsEach],[0,null,375]);
+  b.levelData[11][16]=0;
+  assert.equal(core.upgrade(b,10,12).supplies,4000000);
 });
 
 test('every supplied unlocking cost is counted at its level across all 49 buildings',()=>{
   for(const b of data.buildings){
     for(const [index,record] of b.levelData.entries()){
-      for(let field=2;field<=6;field++){
+      for(const field of [2,3,4,5,6,16]){
         if(record[field]===null)continue;
         assert.equal(core.rangeSum(b,field,index,index+1),record[field],`${b.name}, level ${index+1}, ${data.levelFields[field]}`);
       }
     }
     for(const [from,to] of [[10,50],[50,100],[50,150],[100,101],[100,150],[150,200]]){
-      for(let field=2;field<=6;field++){
+      for(const field of [2,3,4,5,6,16]){
         const values=b.levelData.slice(from,to).map(record=>record[field]);
         if(values.some(value=>value===null))continue;
         assert.equal(core.rangeSum(b,field,from,to),values.reduce((total,value)=>total+value,0),`${b.name}, ${from} → ${to}, ${data.levelFields[field]}`);

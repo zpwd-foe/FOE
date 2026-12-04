@@ -56,13 +56,15 @@ test('user-confirmed CF, Observatory and Siphon posts and priming totals match e
 });
 
 test('reward pools change at exact target levels and base rewards round before the rate', () => {
-  for (const [level, percent] of [[1,25],[9,25],[10,30],[39,30],[40,40],[69,40],[70,25],[100,25],[101,15],[200,15]]) {
+  for (const [level, percent] of [[1,25],[9,25],[10,30],[39,30],[40,40],[69,40],[70,25],[100,25]]) {
     assert.equal(baseRewards(20600, level, false)[0], 120 * percent, `Copper ${level}`);
   }
-  for (const [level, percent] of [[101,15],[200,15],[201,10],[300,10]]) {
+  for (const [level, percent] of [[101,15],[200,15],[201,10],[300,10],[301,7],[400,7],[401,5],[500,5]]) {
     assert.equal(baseRewards(866000, level, true)[0], 5040 * percent, `Gold ${level}`);
   }
-  assert.deepEqual(Array.from(at('Château Frontenac', 102).rewards), [806,403,134,34,7,1,0]);
+  assert.deepEqual(Array.from(baseRewards(866000, 101, false)), [75600,37800,12600,3150,630]);
+  assert.deepEqual(Array.from(at('Statue of Zeus', 1).rewards), [6,4,2,0,0]);
+  assert.deepEqual(Array.from(at('Château Frontenac', 102).rewards), [806,403,134,34,7,2,0]);
   assert.deepEqual(Array.from(at('Observatory', 106).rewards), [1178,589,196,49,10,2,0]);
   assert.deepEqual(Array.from(at('Shattered Horizon Siphon', 3).rewards), [1813,907,302,76,15]);
   assert.equal(at('Château Frontenac', 102).contributions[5], 2, 'FP-paying P6 minimum');
@@ -79,8 +81,10 @@ test('additional guild posts match every position and preserve the styled player
       'P5(253) P4(1264) P3(5052) P2(15158) P1(30315)'],
     ['The Arc', 205, 1.2, 140073, 2,
       'P7(2) P6(16) P5(92) P4(463) P3(1853) P2(5558) P1(11117)'],
-    ['A.I. Core', 128, 2, 34217, 72,
-      'P5(72) P4(356) P3(1426) P2(4280) P1(8560)'],
+    ['A.I. Core', 128, 2, 34229, 72,
+      'P5(72) P4(356) P3(1426) P2(4276) P1(8552)'],
+    ['The Arc', 500, 1.2, 9589665, 71,
+      'P7(71) P6(494) P5(2969) P4(14843) P3(59374) P2(178120) P1(356240)'],
   ]) {
     const result = at(name, level);
     assert.equal(result.status, 'ready', name);
@@ -100,18 +104,18 @@ test('known Copper and Gold examples exclude the final flip and price zero rewar
   assert.equal(arc.priming, 7464);
   assert.equal(arc.finalFP, 1);
   const zeus = at('Statue of Zeus', 1);
-  assert.deepEqual(Array.from(zeus.contributions), [11, 6, 2, 1, 1]);
-  assert.equal(zeus.priming, 22);
+  assert.deepEqual(Array.from(zeus.contributions), [11, 8, 4, 1, 1]);
+  assert.equal(zeus.priming, 18);
   const goldZeus = at('Statue of Zeus', 101);
-  assert.deepEqual(Array.from(goldZeus.contributions), [462, 231, 77, 19, 3, 2, 1]);
-  assert.equal(goldZeus.priming, 4013);
+  assert.deepEqual(Array.from(goldZeus.contributions), [462, 231, 77, 19, 4, 2, 1]);
+  assert.equal(goldZeus.priming, 4012);
 });
 
 test('the final flip reserves the rounded contribution for P5 or P7', () => {
   for (const [name, level, positions, finalFP, priming] of [
     ['Statue of Zeus', 100, 5, 11, 2394],
-    ['Atomium', 150, 5, 92, 43766],
-    ['The Arc', 200, 7, 4, 124602],
+    ['Atomium', 150, 5, 92, 43780],
+    ['The Arc', 200, 7, 5, 124600],
     ['The Arc', 101, 7, 1, 7464],
   ]) {
     const result = at(name, level);
@@ -120,9 +124,9 @@ test('the final flip reserves the rounded contribution for P5 or P7', () => {
     assert.equal(result.priming, priming);
   }
   const zeus = structuredClone(building('Statue of Zeus'));
-  zeus.levelData[99][0] = 8;
+  zeus.levelData[99][0] = 12;
   assert.equal(calculate(zeus, 100, data.boosts).priming, 0);
-  zeus.levelData[99][0] = 7;
+  zeus.levelData[99][0] = 11;
   assert.equal(calculate(zeus, 100, data.boosts).status, 'overfunded');
 });
 
@@ -140,7 +144,7 @@ test('Treasury GBs always use the in-guild thread; others follow the target tier
   for (const [name, level] of [['Statue of Zeus',100], ['Statue of Zeus',101], ['Cape Canaveral',200]]) {
     assert.equal(postingThread(at(name, level)).location, 'Social tab');
   }
-  assert.equal(postingThread(at('The Arc', 301)), null);
+  assert.equal(postingThread(at('The Arc', 501)), null);
   assert.equal(postingThread({ status: 'missing-data' }), null);
 });
 
@@ -148,14 +152,14 @@ test('promotion uses full names, descending positions and plain integer amounts'
   assert.equal(promotion('  Guild Mate  ', building('The Arc'), at('The Arc', 101)),
     'Guild Mate The Arc P7(1) P6(2) P5(8) P4(40) P3(158) P2(476) P1(954)');
   assert.equal(promotion('Player', building('Statue of Zeus'), at('Statue of Zeus', 1)),
-    'Player Statue of Zeus P5(1) P4(1) P3(2) P2(6) P1(11)');
+    'Player Statue of Zeus P5(1) P4(1) P3(4) P2(8) P1(11)');
   assert.match(promotion('Player', building('The Arc'), at('The Arc', 150)), /P1\(8360\)$/);
   assert.equal(promotion(' \n ', building('The Arc'), at('The Arc', 101)), '');
   assert.equal(promotion('Player', building('The Arc'), at('The Arc', 0)), '');
 });
 
 test('invalid levels and unknown costs cannot produce a misleading post', () => {
-  for (const level of [NaN, Infinity, -1, 0, 1.5, 301]) assert.equal(at('The Arc', level).status, 'invalid-level');
+  for (const level of [NaN, Infinity, -1, 0, 1.5, 501]) assert.equal(at('The Arc', level).status, 'invalid-level');
   assert.equal(at('Atomium', 201).status, 'invalid-level');
   for (const invalidCost of [null, undefined, NaN, -1, 1.5]) {
     const arc = structuredClone(building('The Arc'));
@@ -171,7 +175,7 @@ test('invalid levels and unknown costs cannot produce a misleading post', () => 
   assert.equal(calculate(arc, 101, data.boosts).status, 'overfunded');
 });
 
-test('obsolete workbook reward cells do not affect GOE rewards', () => {
+test('GOE reproduces workbook payouts from costs alone when reward columns are absent', () => {
   const cf = structuredClone(building('Château Frontenac'));
   cf.levelData[101].fill(null, 7, 14);
   const result = calculate(cf, 102, data.boosts);
@@ -195,5 +199,5 @@ test('every supported level balances priming + contributions + final flip exactl
       checked++;
     }
   }
-  assert.equal(checked, 11900);
+  assert.equal(checked, 16100);
 });

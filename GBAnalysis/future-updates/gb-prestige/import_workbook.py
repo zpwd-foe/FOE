@@ -12,15 +12,18 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'data'))
-from workbook_mapping import (SHEETS, FIXED_ATTEMPT_SOURCES, DECISION_NOTES,
-                              PENDING_UNLOCK_SHEETS, PENDING_UNLOCK_SOURCE, CONFIRMED_BOOST_RANGES)
+from workbook_mapping import SHEETS, FIXED_ATTEMPT_SOURCES, DECISION_NOTES, CONFIRMED_BOOST_RANGES
 
-DEFAULT_SOURCE = ROOT.parent.parent / 'input/GB Update - Ubernerd.xlsx'
+PUBLIC_WORKBOOK = 'GB Update - PUBLIC.xlsx'
+DEFAULT_SOURCE = ROOT.parent / 'input' / PUBLIC_WORKBOOK
+if not DEFAULT_SOURCE.exists():
+    DEFAULT_SOURCE = ROOT.parent / PUBLIC_WORKBOOK
 NS = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
 REL_ID = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id'
-LEVEL_FIELDS = ['fp', 'totalFP', 'copperSets', 'goldSets', 'coinsSupplies',
+# Keep P1–P7 and the pre-update cost columns at their existing offsets.
+LEVEL_FIELDS = ['fp', 'totalFP', 'copperSets', 'goldSets', 'coins',
                 'medals', 'goodsEach', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7',
-                'previousFP', 'previousTotalFP']
+                'previousFP', 'previousTotalFP', 'supplies']
 
 
 def read_workbook(path):
@@ -71,18 +74,21 @@ def numeric(cells, address, scale=1):
 
 
 def base_rewards(total, level, gold):
-    """Match GOEPriming.baseRewards: round each position to whole FP, halves up."""
+    """Public workbook rank weights depend on level. Building tier limits the slots."""
     pool_percent = (25 if level < 10 else 30 if level < 40 else 40 if level < 70
-                    else 25 if level <= 100 else 15 if level <= 200 else 10)
-    weights = [5040, 2520, 840, 210, 42, 7, 1] if gold else [120, 60, 20, 5, 1]
+                    else 25 if level <= 100 else 15 if level <= 200 else 10 if level <= 300
+                    else 7 if level <= 400 else 5)
+    weights = [120, 60, 20, 5, 1] if level <= 100 else [5040, 2520, 840, 210, 42, 7, 1]
     denominator = 100 * sum(weights)
-    return [(total * pool_percent * weight + denominator // 2) // denominator
-            for weight in weights]
+    rounded = [(total * pool_percent * weight + denominator // 2) // denominator
+               for weight in weights[:7 if gold else 5]]
+    return [value + 1 if value in (1, 3) else value for value in rounded]
 
 
-def apply_workbook(data, source=DEFAULT_SOURCE):
+def apply_workbook(data, source=DEFAULT_SOURCE, sheets=None):
     source = Path(source)
-    sheets = read_workbook(source)
+    if sheets is None:
+        sheets = read_workbook(source)
     costs = sheets['Costs']
     cost_columns = {value: column_index(re.sub(r'\d+', '', address))
                     for address, value in costs.items() if re.fullmatch(r'[A-Z]+2', address)}
@@ -98,8 +104,9 @@ def apply_workbook(data, source=DEFAULT_SOURCE):
         cells, building = sheets[sheet_name], buildings[order]
         levels = sorted(int(Decimal(value)) for address, value in cells.items()
                         if re.fullmatch(r'C\d+', address) and re.fullmatch(r'\d+(?:\.0)?', value))
-        expected_max = 300 if building['gold'] else 200
+        expected_max = 500 if building['gold'] else 200
         assert levels == list(range(1, expected_max + 1)), sheet_name
+        assert all(numeric(cells, f'C{level+4}') == level for level in levels), sheet_name
         existing = {r['boost']: r for r in building['rows']}
         rows = []
         for index, (key, column, scale, *attempts) in enumerate(specs):
@@ -122,40 +129,51 @@ def apply_workbook(data, source=DEFAULT_SOURCE):
                 row['charges'] = [None if tier == 'Gold' and level < 101 else numeric(cells, f'{attempt}{level+4}') if isinstance(attempt, str) else attempt if values[level-1] is not None else None for level in levels]
                 row['source']['charges'] = attempt if isinstance(attempt, str) else f"Main (New)!{FIXED_ATTEMPT_SOURCES[sheet_name]}"
             rows.append(row)
-        headers = {value: re.sub(r'\d+', '', address) for address, value in cells.items() if re.fullmatch(r'[A-Z]+4', address)}
+        headers = {value.casefold(): address[:-1] for address, value in cells.items() if re.fullmatch(r'[A-Z]+4', address)}
         cost_base = cost_columns[cells['A1']]
-        level_data, running_total = [], 0
+        cost_source = {'sheet': sheet_name, 'column': 'D', 'comparisonSheet': 'Costs',
+                       'postColumn': column_name(cost_base+2)}
+        resource_columns = [headers.get('copper sets'), headers.get('gold sets'),
+                            headers.get('coins / supplies', headers.get('coins')), headers.get('medals'),
+                            headers.get('goods (each)'), headers.get('coins / supplies', headers.get('supplies'))]
+        rank_columns = {value: address[:-1] for address, value in cells.items()
+                        if re.fullmatch(r'[A-Z]+3', address) and re.fullmatch(r'P[1-7]', value)}
+        assert set(rank_columns) == {f'P{i}' for i in range(1, 8 if building['gold'] else 6)}, sheet_name
+        level_data, disagreements, running_total = [], [], 0
         for level in levels:
             row_number = level + 4
             fp = numeric(cells, f'D{row_number}')
-            assert fp is not None and fp == numeric(costs, f'{column_name(cost_base+2)}{row_number}'), (sheet_name, level, 'FP disagreement')
+            if not isinstance(fp, int) or fp < 0:
+                raise ValueError(f'{sheet_name}!D{row_number}: invalid level cost')
             running_total += fp
-            assert running_total == numeric(costs, f'{column_name(cost_base+3)}{row_number}'), (sheet_name, level, 'Cumulative FP disagreement')
-            resources = [numeric(cells, f'{headers[label]}{row_number}') if label in headers else None
-                         for label in ['Copper Sets', 'Gold Sets', 'Coins / Supplies', 'Medals', 'Goods (each)']]
+            summary_fp = numeric(costs, f'{column_name(cost_base+2)}{row_number}')
+            summary_total = numeric(costs, f'{column_name(cost_base+3)}{row_number}')
+            if (fp, running_total) != (summary_fp, summary_total):
+                if sheet_name != 'SHS':
+                    raise ValueError(f'{sheet_name}, level {level}: detail and Costs disagree')
+                disagreements.append(level)
+            resources = [numeric(cells, f'{column}{row_number}') if column else None for column in resource_columns]
             rewards = base_rewards(fp, level, building['gold'] and level >= 101)
+            for rank, expected in enumerate(rewards, 1):
+                address = f'{rank_columns[f"P{rank}"]}{row_number}'
+                if (sheet_name, address, cells.get(address)) == ('CdM', 'N5', '#ERROR!'):
+                    cost_source['derivedReward'] = {'cell': address, 'level': level, 'rank': rank, 'value': expected}
+                elif numeric(cells, address) != expected:
+                    raise ValueError(f'{sheet_name}!{address}: saved reward differs from the workbook rank formula')
             rewards += [None] * (7 - len(rewards))
-            level_data.append([fp, running_total, *resources, *rewards,
+            level_data.append([fp, running_total, *resources[:5], *rewards,
                                numeric(costs, f'{column_name(cost_base)}{row_number}'),
-                               numeric(costs, f'{column_name(cost_base+1)}{row_number}')])
-        cost_source = {'sheet': 'Costs', 'postColumn': column_name(cost_base+2)}
-        if building['gold'] and sheet_name != 'SHS':
-            confirmation = {
-                'fields': ['coinsSupplies', 'medals'], 'fromLevel': 10,
-                'toLevel': 100, 'value': 0, 'date': '2026-10-28',
-                'reason': 'User confirmed: Gold-tier buildings other than Shattered Horizon Siphon only require coins, supplies and medals to unlock levels 101 and above.'}
-            for level in range(confirmation['fromLevel'], confirmation['toLevel'] + 1):
-                for field in confirmation['fields']:
-                    level_data[level - 1][LEVEL_FIELDS.index(field)] = confirmation['value']
-            cost_source['confirmedUnlockRanges'] = [confirmation]
+                               numeric(costs, f'{column_name(cost_base+1)}{row_number}'), resources[5]])
+        if disagreements:
+            cost_source['note'] = (f'FP costs use the {sheet_name} building sheet. The Costs summary disagrees '
+                                   f'at {len(disagreements)} levels, starting at level {disagreements[0]}.')
+        if sheet_name == 'SHS' and cells.get('D1'):
+            cost_source['blueprintNote'] = cells['D1']
         building.update({'levels': levels, 'rows': rows, 'levelData': level_data,
                          'sourceSheet': sheet_name, 'guidance': DECISION_NOTES[order],
                          'costSource': cost_source,
                          'notes': [], 'workbookNotes': []})
         building.pop('pendingUnlockCosts', None)
-        if sheet_name in PENDING_UNLOCK_SHEETS:
-            building['pendingUnlockCosts'] = {
-                'fields': [4, 5, 6], 'fromLevel': 11, 'source': PENDING_UNLOCK_SOURCE}
         if sheet_name == 'TT':
             building['workbookNotes'].append('Aid Goods uses the displayed numbers from the percentage-formatted detail column as counts, consistent with the workbook overview (Main (New)!D83).')
         if sheet_name == 'CF':
@@ -165,15 +183,15 @@ def apply_workbook(data, source=DEFAULT_SOURCE):
                 building['workbookNotes'].append(f'Reward notes in {sheet_name}!{address}: {cells[address].replace(chr(10), "; ")}. No individual reward probabilities are supplied.')
         for key in ['screenshot', 'screenshotSha256', 'sourceImage']:
             building.pop(key, None)
-    data.update({'schemaVersion': 2, 'date': '2026-10-28', 'levelFields': LEVEL_FIELDS,
+    data.update({'schemaVersion': 3, 'levelFields': LEVEL_FIELDS,
         'source': {'name': source.name, 'author': 'Ubernerd', 'sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
-                   'method': 'Saved workbook costs and boosts with explicitly recorded user confirmations. Base contributor rewards are derived from level costs using the GOE Prime & Post rules, rounded to whole FP.', 'sheetCount': len(sheets)},
+                   'method': 'Saved building detail sheets supply per-level costs, resources and boosts. Base contributor FP follows the workbook formulas and is checked against each saved reward.', 'sheetCount': len(sheets)},
         'methodology': {
-            'values': 'All supplied level-by-level values from the Ubernerd workbook, with explicitly recorded user confirmations. Detail sheets take priority over summary ranges. Percent fractions are converted to displayed percentages. Raw missing values remain null; display-time retention is marked with a warning.',
-            'costs': 'Per-level FP is reconciled against the post-update Costs sheet. Upgrade totals sum levels after the current level through the target, before contributor funding. The combined Coins / Supplies column is the amount of each resource. User-confirmed rule dated 2026-10-28: Gold-tier buildings except Shattered Horizon Siphon have zero coin, supply and medal unlock costs at levels 10–100; workbook costs at 101 and above are retained. Each affected building records this override in costSource.confirmedUnlockRanges.',
-            'rewards': 'Base contributor FP rewards use the same calculation as GOE Prime & Post, replacing obsolete workbook rounding to multiples of 5. Reward pools by target level: 1–9 25%, 10–39 30%, 40–69 40%, 70–100 25%, 101–200 15%, 201–300 10%. Copper rank weights are [120,60,20,5,1]/206; Gold weights are [5040,2520,840,210,42,7,1]/8660. Each position rounds to whole FP, halves up, before personal contribution boosts. Gold-capable buildings use seven positions from level 101; all other levels use five.',
+            'values': 'Boosts use the per-building detail sheets. Percent fractions are converted to displayed percentages.',
+            'costs': 'Upgrade FP sums the building detail costs after the current level through the target. Cumulative FP is calculated from those costs. The Costs sheet supplies the pre-update comparison. A combined Coins / Supplies column charges that amount of each resource. Separate resource columns charge only the named resource.',
+            'rewards': 'Reward pools are 25% at levels 1–9, 30% at 10–39, 40% at 40–69, 25% at 70–100, 15% at 101–200, 10% at 201–300, 7% at 301–400 and 5% at 401–500. Levels through 100 use five rank weights. From 101 all buildings use seven rank weights, with only the first five payable on Copper-only buildings. After rounding each base reward to whole FP, 1 becomes 2 and 3 becomes 4. CdM!N5 is calculated from the same rule when its saved formula reports an error.',
             'icons': 'Dashboard boost names, icons and army terminology follow the tracker pairings, with reviewed building-specific scope corrections. Himeji Castle Gold uses the user-confirmed blue attack multiplier in GBG.',
             'recommendations': 'Play-style guidance is editorial; ratings are not calculated cost, efficiency or payback rankings.',
-            'gaps': 'Gold is locked below 101. Beyond the last supplied boost or attempt-limit level, retain its last known value with a warning and the originating level. Internal gaps stay Not supplied. Costs and rewards are never carried forward. Detail rows end at 300 for Gold buildings and 200 for Copper-only buildings; these are source limits, not new game caps.'}})
+            'gaps': 'Gold unlocks at 101. Costs and rewards cover levels 1–500 for Gold buildings and 1–200 for Copper-only buildings.'}})
     data.pop('sourceArticle', None)
     return data

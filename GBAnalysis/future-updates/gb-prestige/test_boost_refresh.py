@@ -102,7 +102,8 @@ class BoostRefreshTests(unittest.TestCase):
                     if charge and len(charge) <= 2:
                         expected_charge = None if row['tier'] == 'Gold' and level < 101 else numeric(cells, f'{charge}{source_level+4}')
                         self.assertEqual(row['charges'][level-1], expected_charge, (b['name'], charge, level))
-        self.assertEqual(extract_snapshot(path, DATA, SOURCE['source']['retrievedAt']), SOURCE)
+        self.assertEqual(extract_snapshot(path, DATA, SOURCE['source']['retrievedAt'],
+                                          source_url=SOURCE['source'].get('url')), SOURCE)
 
 
 if __name__ == '__main__':

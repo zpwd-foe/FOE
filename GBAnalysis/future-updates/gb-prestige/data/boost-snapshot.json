@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "source": {
-    "name": "GB Update - Ubernerd",
-    "url": "https://docs.google.com/spreadsheets/d/1Y4nFA5R8MLuWI1ACUHK9AfpWOYAGN3M_1Q5kCdYKDmA/edit?gid=528779517#gid=528779517",
-    "retrievedAt": "2026-11-14T04:03:23Z",
-    "sha256": "5ff344584dc2ad43659c562c6334021bdf74ece2a46fd161ae160365f1f4700a",
-    "sheetCount": 52,
-    "method": "Saved Google Sheets XLSX export values; boosts and attempt limits only. Formulas are not recalculated."
+    "name": "GB Update - PUBLIC.xlsx",
+    "retrievedAt": "2026-12-04T05:03:09+00:00",
+    "baseWorkbookSha256": "172ffa01b31bcdd3c84e9fb38ff7ef189f4612d7bf74fedef359f7a64bfc1921",
+    "sha256": "172ffa01b31bcdd3c84e9fb38ff7ef189f4612d7bf74fedef359f7a64bfc1921",
+    "sheetCount": 54,
+    "method": "Saved XLSX boost values and attempt limits from the building sheets and overview."
   },
   "buildings": [
     {

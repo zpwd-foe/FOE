@@ -25,7 +25,7 @@ boost or cost observation, so graphs begin at level 1. The selected range is use
 on initial load, refresh, field edits, chart clicks and multiplier-step selections.
 
 Each building also has a two-line FP chart comparing total leveling cost with
-priming cost for every supplied level: 1–200 for Copper-only and 1–300 for Gold
+priming cost for every supplied level, 1–200 for Copper-only and 1–500 for Gold
 buildings. These are individual level costs, not cumulative costs. The FP axis
 uses a base-10 logarithmic scale with powers-of-ten ticks so early levels remain
 readable. Zero FP, when present, uses a separate baseline below positive costs.
@@ -72,23 +72,21 @@ Data refresh, from this directory:
   python3 -B build_data.py
   npm test
 
-The read-only cost source is ../../input/GB Update - Ubernerd.xlsx. The importer
-uses saved values from the XLSX ZIP/XML, without recalculating formulas or
-modifying the workbook. Its SHA-256 remains recorded in data/guide-data.json.
+The full refresh reads GB Update - PUBLIC.xlsx in ../input/ or beside that
+directory. To choose another copy, pass its path to build_data.py. Each building
+sheet supplies boosts, FP costs, unlock resources, and base contributor rewards.
+The importer reads saved XLSX values and records the file's SHA-256.
 
-Boosts and attempt limits use the newer Google Sheets export:
-  https://docs.google.com/spreadsheets/d/1Y4nFA5R8MLuWI1ACUHK9AfpWOYAGN3M_1Q5kCdYKDmA/edit?gid=528779517#gid=528779517
-Download its XLSX export, then run:
+For a subsequent boost-only refresh, download the XLSX export of the Google Sheet
+at https://docs.google.com/spreadsheets/d/1Y4nFA5R8MLuWI1ACUHK9AfpWOYAGN3M_1Q5kCdYKDmA/edit?gid=528779517#gid=528779517
+and run
   python3 -B refresh_boosts.py /path/to/export.xlsx
   GB_BOOST_WORKBOOK=/path/to/export.xlsx npm test
-The refresh validates all 49 building mappings and saves the supplied boost
-series in data/boost-snapshot.json, including the source URL, export SHA-256,
-retrieval time and cell columns. build_data.py reapplies this snapshot on every
-rebuild, so the older cost workbook cannot restore old boost gaps. Raw XLSX
-exports stay outside the published site. The optional GB_BOOST_WORKBOOK check
-independently reconciles every boost and variable attempt limit against the export.
-FP, unlock costs, base rewards and GOE priming rules are not refreshed by this
-command. Costs beyond level 300 remain unavailable, even when boost data exists.
+The boost snapshot records the export and full workbook hashes, cell columns,
+and import time. Rebuilding the same full workbook reuses its snapshot. A new
+full workbook replaces the snapshot with boosts from its own sheets. The
+optional GB_BOOST_WORKBOOK test compares every boost and attempt limit with the
+recorded export. The published site contains only the generated data.
 
 Authoring files:
   import_workbook.py: workbook reader, cost reconciliation and source coverage.
@@ -98,7 +96,7 @@ Authoring files:
     qualitative play-style advice.
   build_data.py: established building/icon metadata plus the workbook import.
   data/tracker-catalog.json: existing icon and mechanic definitions.
-  data/guide-data.json and .js: generated runtime data, schema version 2.
+  data/guide-data.json and .js: generated runtime data, schema version 3.
   core.js: missing-data-safe upgrade and per-level funding calculations.
   charts.js: local SVG boost and cost comparisons, preserving all points and gaps.
   combat-ranking.js: combat scope, multiplier estimates, ranking and icon gesture.
@@ -115,9 +113,8 @@ Source interpretation:
     user confirmed these stay at their level-200 values: 75% double-collection
     chance, 15 collections, and 300,032 medals. Derived data fills levels 201–500
     as confirmed capped values, without retention warnings; the raw snapshot
-    keeps its blanks and each Copper row records confirmedCap provenance. Cost rows
-    still end at 300 for Gold and 200 for Copper-only. These cost coverage limits
-    are not game caps.
+    keeps its blanks and each Copper row records confirmedCap provenance.
+    Blue Galaxy's Copper blueprint requirements come from each level's cost row.
   - Gold effects are locked below 101, including zero placeholders in the source.
     Above a series' highest known level, its last known boost or attempt limit
     is retained for display and calculations, with a warning and originating
@@ -133,37 +130,23 @@ Source interpretation:
   - Fixed collection limits are taken from Main (New)!D23, D38, D56 and D86.
     Other attempt limits come from explicit per-level columns. Daily refresh
     rates are not inferred. Rare percentages remain separate from trigger rates.
-  - Per-level FP and cumulative totals are reconciled against the post-update
-    Costs sheet for every building and level. Upgrade sums exclude the completed
-    current level and include the target. They are before contributor funding.
-  - The Coins / Supplies column is the amount required of each resource.
-    Goods are shown per type.
-    User-confirmed rule (2026-10-28): all 20 Gold-tier buildings other than
-    Shattered Horizon Siphon have zero coin, supply and medal unlocking costs
-    at levels 10–100. These costs start at level 101. The importer applies this
-    override and records it in each building's costSource.confirmedUnlockRanges.
-    The original workbook is unchanged. SHS, Copper-only buildings, costs at
-    101 and above, goods, blueprints, FP and contributor rewards are unchanged.
-    Supplied Copper-level unlock resources are included, including SHS goods
-    from level 11. Gold blueprint rows appear only for Gold-capable buildings
-    when the selected upgrade reaches level 101 or higher.
-    Missing required resource cells make that resource total unavailable.
-    CENTAURUS, HYDRA, PEGASUS, Cosmic Catalyst and Stellar Warship have
-    unpublished resource costs. Their missing coins, supplies, medals and goods
-    totals show TBA from level 11, as listed in the official Prestige overview:
-    https://support.innogames.com/kb/ForgeOfEmpires/en_DK/6992/Great-Buildings-Prestige-redesigned-the-feature-overview
-    Confirmed values (including zero) take precedence; old live costs are not used.
-    Tests reconcile all five unlocking-resource fields for every building and
-    level against the source and recorded confirmations, then check individual
-    costs, the level 100/101 boundary and upgrade ranges.
+  - Upgrade FP sums the building sheet from the level after the current level to
+    the target. The Costs summary agrees for 48 buildings. Its Siphon entries
+    at levels 101–500 disagree with the SHS building sheet. The explorer and
+    Prime & Post use SHS!D, and the explorer flags the workbook's provisional
+    blueprint requirements. The pre-update comparison uses the Costs sheet.
+  - A combined Coins / Supplies amount applies to each resource. From level
+    11, CENTAURUS, HYDRA and PEGASUS require coins and goods, Stellar Warship
+    requires supplies and goods, and Cosmic Catalyst requires goods. Goods are
+    per type. The other 20 Gold buildings start coins, supplies and medals at
+    level 101. The Siphon's resources start at level 11. Missing amounts within
+    a required range leave that resource total unavailable.
   - Multiplier step levels include the known starting/unlock value and increases
     confirmed by consecutive supplied levels. Missing spans are never bridged.
-  - P1–P7 values are base FP rewards, not assumed donations or secure amounts.
-    These use the same whole-FP calculation as GOE Prime & Post, replacing the
-    workbook's obsolete rounding to multiples of 5. Tests compare all 11,900
-    supported level records against Prime & Post. Personal boosts are not applied
-    to the base-reward table. The cost comparison separately
-    applies the user-specified 1.9x / 1.2x contribution assumptions above.
+  - P1–P7 show base FP before personal boosts. The importer checks the workbook
+    reward formula against every saved position. Castel del Monte's level-1 P2
+    cell (CdM!N5) contains #ERROR! and the formula gives 4 FP. All 16,100
+    supported levels are also checked against Prime & Post.
   - Himeji Castle's Gold scope is user-confirmed as the blue attack multiplier
     in GBG (pairing 75). Its corrected icon and wording are separate from Seed
     Vault's attack-and-defense multiplier (pairing 63).
@@ -187,18 +170,15 @@ GOE Prime & Post:
   Copper: five slots, 1.9x without guild goods or 2.0x with guild goods.
   Gold: seven slots, 1.1x without guild goods or 1.2x with guild goods.
   Gold-capable buildings switch at target 101. Copper-only buildings keep Copper
-  rates through 200. Gold data extends through 300. Active clan_goods and
+  rates through 200. Gold data extends through 500. Active clan_goods and
   clan_goods_extended bonuses identify guild-goods buildings from source data.
-  Base FP rewards are derived from each level's cost, not the workbook's obsolete
-  MROUND(..., 5) reward cells. Current reward pool shares by target level:
-  1–9: 25%; 10–39: 30%; 40–69: 40%; 70–100: 25%; 101–200: 15%; 201–300: 10%.
-  Exact rank weights are Copper [120,60,20,5,1] / 206 and
-  Gold [5040,2520,840,210,42,7,1] / 8660, as in the source workbook formulas.
-  First round each base reward to a whole FP, then apply the GOE rate and round
-  again (halves up). An FP-paying slot contributes at least 2 FP, as confirmed
-  by the user's CF 102 P6 example; a zero-FP reward requires 1 FP. Missing level
-  costs remain unavailable. Official pool shares and removal of rounding to 5:
-  https://support.innogames.com/kb/ForgeOfEmpires/en_DK/7011/Great-Buildings-Prestige-Contribution
+  The workbook uses reward pools of 25% at levels 1–9, 30% at 10–39, 40% at
+  40–69, 25% at 70–100, 15% at 101–200, 10% at 201–300, 7% at 301–400,
+  and 5% at 401–500. Levels 1–100 use [120,60,20,5,1] / 206. At 101 all
+  buildings switch to [5040,2520,840,210,42,7,1] / 8660. Copper-only
+  buildings pay the first five positions. Round each base reward to whole FP
+  (halves up), increase 1 to 2 and 3 to 4, then apply the GOE rate and round
+  again. A zero-FP reward requires a 1 FP contribution.
   User-confirmed regression cases: CF target 102 at 1.1 (priming 7711), Observatory
   target 106 at 1.2 (priming 11061), SHS target 3 at 1.9 (priming 6535 - 29 = 6506).
   Priming = target level FP cost - all contributions - the owner's final flip.

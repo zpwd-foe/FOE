@@ -22,7 +22,7 @@ function goeDataset(dataset) {
   const buildings = dataset.buildings.map(({ id, name, gold, rows, levelData }) => ({
     id, name, gold,
     rows: rows.filter(row => boosts[row.boost]).map(({ boost, tier }) => ({ boost, tier })),
-    levelData: levelData.map(record => [record?.[0] ?? null]),
+    levelData: levelData.map(record => record?.[0] ?? null),
   }));
   return { boosts, buildings };
 }

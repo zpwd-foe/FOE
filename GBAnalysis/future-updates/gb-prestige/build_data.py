@@ -2,6 +2,8 @@
 """Build the workbook-backed guide, preserving established metadata and icons."""
 from pathlib import Path
 from decimal import Decimal
+from datetime import datetime, timezone
+import argparse
 import hashlib
 import json
 import re
@@ -11,6 +13,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'data'))
 from transcription import BUILDINGS
 from guidance import GUIDANCE
+from import_workbook import DEFAULT_SOURCE, apply_workbook, read_workbook
+from refresh_boosts import SNAPSHOT, apply_snapshot, extract_snapshot
 
 OFFICIAL = 'https://support.innogames.com/kb/ForgeOfEmpires/en_DK/6992/Great-Buildings-Prestige-redesigned-the-feature-overview'
 LABELS = {
@@ -84,7 +88,16 @@ def format_data(data):
                   lambda match: re.sub(r'\s+', '', match.group()), formatted) + '\n'
 
 
-def build():
+def save_guide(data, snapshot):
+    apply_snapshot(data, snapshot)
+    guide = format_data(data)
+    runtime = 'window.GB_PRESTIGE_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', r'<\/') + ';\n'
+    SNAPSHOT.write_text(format_data(snapshot))
+    (ROOT/'data/guide-data.json').write_text(guide)
+    (ROOT/'data/guide-data.js').write_text(runtime)
+
+
+def build(source=DEFAULT_SOURCE):
     tracker = json.loads((ROOT/'data/tracker-catalog.json').read_text())
     sources = json.loads((ROOT/'data/source-manifest.json').read_text())
     original = {x['page_order']: x for x in sources['screenshots']}
@@ -128,13 +141,16 @@ def build():
     assert len(records)==49 and len({b['id'] for b in records})==49
     assert sum(b['gold'] for b in records)==21
     data={'schemaVersion':1,'date':'2026-10-08','title':'GB Prestige Update - Boost Preview','sourceArticle':sources['source_url'],'officialRules':OFFICIAL,'trackerSnapshot':tracker['snapshot'],'trackerCheckedAt':tracker['checked_at'],'trackerAssignmentDate':tracker['building_assignments_date'],'tiers':{'copper':{'starts':1,'growthEnds':200},'gold':{'starts':101,'mainGrowthEnds':500,'hardCap':False},'silverRemoved':True},'buildings':records,'boosts':boosts,'methodology':{'values':'Manually read and verified against all 49 original screenshots. K/M rounding and charge counts are preserved.','icons':'Screenshot artwork is matched to the frozen GB tracker client icon/text pairings. Historical GB/tier assignments are not reused.','recommendations':'Gold buildings are reviewed at 201; Copper-only buildings at 101. Guidance considers benefits for the stated play style, not cost, efficiency or payback.','costs':'No October 6 beta costs or live costs are mixed into this October 8 benefit guide.','footprints':'Footprints come from the existing GBAnalysis building metadata, not these screenshots.','gaps':'Only the shown levels are transcribed. Gold screenshots show 201, while the official Copper growth cap is 200. No intermediate values are interpolated.'}}
-    from import_workbook import apply_workbook
-    data = apply_workbook(data)
-    from refresh_boosts import SNAPSHOT, apply_snapshot
-    if SNAPSHOT.exists():
-        data = apply_snapshot(data, json.loads(SNAPSHOT.read_text()))
-    out=ROOT/'data/guide-data.json';out.write_text(format_data(data))
-    (ROOT/'data/guide-data.js').write_text('window.GB_PRESTIGE_DATA = '+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</',r'<\/')+';\n')
+    sheets = read_workbook(source)
+    apply_workbook(data, source, sheets)
+    snapshot = json.loads(SNAPSHOT.read_text()) if SNAPSHOT.exists() else {}
+    # A later boost-only refresh belongs to a specific full workbook.
+    if snapshot.get('source', {}).get('baseWorkbookSha256') != data['source']['sha256']:
+        snapshot = extract_snapshot(source, data, datetime.now(timezone.utc).isoformat(timespec='seconds'), sheets=sheets)
+    save_guide(data, snapshot)
     print(f'Built {len(records)} buildings, {sum(len(b["rows"]) for b in records)} boost rows, {sum(len(r["values"]) for b in records for r in b["rows"])} cells and {len(boosts)} icon meanings.')
 
-if __name__=='__main__':build()
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('workbook', nargs='?', type=Path, default=DEFAULT_SOURCE)
+    build(parser.parse_args().workbook)

@@ -78,9 +78,10 @@
   }
   function plotMarkup(b){
     return fundingMarkup(b)+seriesFor(b).map((series,index)=>{
-      const row=series.row,available=series.values.filter(core.finite).length;
+      const row=series.row,cap=row.source?.confirmedCap;
+      const coverage=cap?`Level ${cap.level} value applies through level ${b.levels.at(-1)}`:`${series.values.filter(core.finite).length} supplied levels`;
       const infoId=`boost-info-${b.id}-${row.id}`;
-      return `<section class="progression-panel${series.charges?' attempts-panel':''}">${series.charges?'<p class="attempts-heading">Eligible attempts / collections</p>':`${labelMarkup(row,infoId)}<div class="boost-info-panel" id="${infoId}" data-info-row="${row.id}" hidden>${infoMarkup(b,row)}</div>`}<svg class="boost-plot${series.charges?' attempts-plot':''}" data-series="${index}" role="img" aria-label="${escape(series.label)}"></svg>${series.charges?'':`<div class="plot-selected" data-plot-value="${row.id}"></div><p class="plot-coverage">${available} supplied levels · ${row.tier==='Gold'?'Gold unlocks at 101':'Copper'}${row.uncertain?' · effect scope unconfirmed':''}</p>${stepsMarkup(b,row)}`}</section>`;
+      return `<section class="progression-panel${series.charges?' attempts-panel':''}">${series.charges?'<p class="attempts-heading">Eligible attempts / collections</p>':`${labelMarkup(row,infoId)}<div class="boost-info-panel" id="${infoId}" data-info-row="${row.id}" hidden>${infoMarkup(b,row)}</div>`}<svg class="boost-plot${series.charges?' attempts-plot':''}" data-series="${index}" role="img" aria-label="${escape(series.label)}"></svg>${series.charges?'':`<div class="plot-selected" data-plot-value="${row.id}"></div><p class="plot-coverage">${coverage} · ${row.tier==='Gold'?'Gold unlocks at 101':'Copper'}${row.uncertain?' · effect scope unconfirmed':''}</p>${stepsMarkup(b,row)}`}</section>`;
     }).join('');
   }
   function fundingMarkup(b){
@@ -100,12 +101,15 @@
   function costsMarkup(b){
     const s=selection(b),cost=core.upgrade(b,s.from,s.to);
     if(!cost.valid)return '<p>Choose a target above your current level.</p>';
-    const rows=[['Copper blueprint sets',cost.copperSets,2],...(b.gold&&s.to>=101?[['Gold blueprint sets',cost.goldSets,3]]:[]),['Coins',cost.coinsSupplies,4],['Supplies',cost.coinsSupplies,4],['Medals',cost.medals,5],['Goods — each type',cost.goodsEach,6]];
-    return `<h4>Unlocking cost: level ${s.from} → ${s.to}</h4><dl class="resource-list">${rows.map(([name,value,field])=>`<div><dt>${name}</dt><dd>${amount(value,b.pendingUnlockCosts?.fields.includes(field)&&s.to>=b.pendingUnlockCosts.fromLevel?'TBA':'Not supplied')}</dd></div>`).join('')}</dl>`;
+    const rows=[['Copper blueprint sets',cost.copperSets],...(b.gold&&s.to>=101?[['Gold blueprint sets',cost.goldSets]]:[]),['Coins',cost.coins],['Supplies',cost.supplies],['Medals',cost.medals],['Goods — each type',cost.goodsEach]];
+    const notes=[b.costSource?.note,b.costSource?.blueprintNote&&'The workbook marks these blueprint costs as provisional.'].filter(Boolean);
+    return `<h4>Unlocking cost: level ${s.from} → ${s.to}</h4><dl class="resource-list">${rows.map(([name,value])=>`<div><dt>${name}</dt><dd>${amount(value)}</dd></div>`).join('')}</dl>${notes.map(note=>`<p class="footnote">${escape(note)}</p>`).join('')}`;
   }
   function rewardsMarkup(b){
     const level=selection(b).to,values=b.levelData[level-1]??[],places=b.gold&&level>=101?7:5;
-    return `<h4>Base contributor FP rewards at level ${level}</h4><dl class="resource-list rewards-list">${Array.from({length:places},(_,i)=>`<div><dt>Place ${i+1}</dt><dd>${amount(values[7+i])} FP</dd></div>`).join('')}</dl>`;
+    const derived=b.costSource?.derivedReward;
+    const note=derived?.level===level?`<p class="footnote">Place ${derived.rank} uses the workbook’s reward formula because cell ${escape(derived.cell)} contains an error.</p>`:'';
+    return `<h4>Base contributor FP rewards at level ${level}</h4><dl class="resource-list rewards-list">${Array.from({length:places},(_,i)=>`<div><dt>Place ${i+1}</dt><dd>${amount(values[7+i])} FP</dd></div>`).join('')}</dl>${note}`;
   }
   function detailMarkup(b){
     return `<details class="card-details"><summary>Unlocking cost & base contributor FP rewards</summary><div class="details-body planning-details"><section data-costs="${b.id}">${costsMarkup(b)}</section><section data-rewards="${b.id}">${rewardsMarkup(b)}</section></div></details>`;

@@ -9,15 +9,15 @@
     "assets/goe-guild.png": "assets/goe-guild.cf564778dc8b.png",
     "assets/planner-theme.css": "assets/planner-theme.d591a87fa296.css",
     "styles.css": "assets/styles.76f39b3b45b8.css",
-    "core.js": "assets/core.f14b21954a7a.js",
+    "core.js": "assets/core.2ac362aea29b.js",
     "charts.js": "assets/charts.9f4476023109.js",
     "level-state.js": "assets/level-state.b6632390693b.js",
-    "app.js": "assets/app.6f2f5cf67de3.js",
+    "app.js": "assets/app.22ac6d13c1fb.js",
     "combat-ranking.js": "assets/combat-ranking.c0fa67ffbe16.js",
     "simple-view.js": "assets/simple-view.f4fde91fc628.js",
     "goe.css": "assets/goe.d07c4d615f2f.css",
     "goe-theme.js": "assets/goe-theme.335dfd4147d9.js",
-    "goe-priming.js": "assets/goe-priming.aaef4178772e.js",
+    "goe-priming.js": "assets/goe-priming.be4fba1fe03d.js",
     "goe.js": "assets/goe.87d573be52cd.js",
     "assets/icons/bonus_age_reserves.png": "assets/icons/bonus_age_reserves.91c34a542967.png",
     "assets/icons/bonus_aid_blueprints.png": "assets/icons/bonus_aid_blueprints.006703505870.png",
@@ -77,7 +77,7 @@
     "assets/icons/bonus_spoils_of_war.png": "assets/icons/bonus_spoils_of_war.d4ac1383b6db.png",
     "assets/icons/bonus_spoils_of_war_enhanced.png": "assets/icons/bonus_spoils_of_war_enhanced.4006a45a3885.png",
     "assets/icons/bonus_supplies.png": "assets/icons/bonus_supplies.32f69a222b31.png",
-    "data/guide-data.js": "assets/guide-data.df6596384aaa.js",
-    "data/goe-data.js": "assets/goe-data.eb102e5737b4.js"
+    "data/guide-data.js": "assets/guide-data.be4e15b9de4f.js",
+    "data/goe-data.js": "assets/goe-data.65fb7b37bd1b.js"
   }
 }

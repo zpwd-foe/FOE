@@ -4,15 +4,16 @@
   const guildBonusTypes = new Set(['clan_goods', 'clan_goods_extended']);
   const validFP = value => Number.isSafeInteger(value) && value >= 0;
 
-  // Current reward shares: InnoGames support article 7011. Exact rank ratios
-  // come from the source workbook; its MROUND(..., 5) reward cells are obsolete.
+  // The workbook switches rank weights at 101 even for five-slot Copper buildings.
   function baseRewards(total, level, gold) {
     const poolPercent = level < 10 ? 25 : level < 40 ? 30 : level < 70 ? 40
-      : level <= 100 ? 25 : level <= 200 ? 15 : 10;
-    const weights = gold ? [5040, 2520, 840, 210, 42, 7, 1] : [120, 60, 20, 5, 1];
+      : level <= 100 ? 25 : level <= 200 ? 15 : level <= 300 ? 10 : level <= 400 ? 7 : 5;
+    const weights = level <= 100 ? [120, 60, 20, 5, 1] : [5040, 2520, 840, 210, 42, 7, 1];
     const denominator = 100 * weights.reduce((sum, value) => sum + value, 0);
-    // Round the unboosted reward once, to a whole FP, before applying GOE's rate.
-    return weights.map(weight => Math.floor((total * poolPercent * weight + denominator / 2) / denominator));
+    return weights.slice(0, gold ? 7 : 5).map(weight => {
+      const rounded = Math.floor((total * poolPercent * weight + denominator / 2) / denominator);
+      return rounded === 1 || rounded === 3 ? rounded + 1 : rounded;
+    });
   }
 
   function postingThread(result) {
@@ -38,12 +39,12 @@
     const rateTenths = gold ? (guildGoods ? 12 : 11) : (guildGoods ? 20 : 19);
     const positions = gold ? 7 : 5;
     const record = building.levelData[level - 1];
-    const total = record?.[0];
+    const total = Array.isArray(record) ? record[0] : record;
     const rules = { level, tier: gold ? 'Gold' : 'Copper', guildGoods, rate: rateTenths / 10, positions };
     if (!validFP(total)) return { ...rules, status: 'missing-data' };
     const rewards = baseRewards(total, level, gold);
     // Integer tenths avoid floating-point errors at exact half-FP boundaries.
-    // CF 102 confirms 2 FP for an FP-paying slot; zero-reward slots use 1 FP.
+    // An FP-paying slot contributes at least 2 FP. Zero-reward slots contribute 1 FP.
     const contributions = rewards.map(reward => reward === 0 ? 1
       : Math.max(2, Math.floor((reward * rateTenths + 5) / 10)));
     const contributionTotal = contributions.reduce((sum, value) => sum + value, 0);

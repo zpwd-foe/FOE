@@ -84,7 +84,7 @@ test('refresh restores each tab’s name, GB and level; new visits use the lates
 test('unfinished and invalid levels survive refresh only in their own tab', () => {
   const shared = storage([[selectionKey, JSON.stringify(pair('Observatory', 106))]]);
   let a = openTab(shared);
-  for (const draft of ['1', '10', '', '301', '1.5']) {
+  for (const draft of ['1', '10', '', '501', '1.5']) {
     a.type(draft);
     a = a.reload();
     assert.deepEqual(a.current(), pair('Observatory', draft));
@@ -122,8 +122,8 @@ test('unfinished or blank names remain local to their tab, including after refre
   assert.deepEqual(selected(shared), pair('Observatory', 106));
   a.name('Alice', true);
   assert.deepEqual(openTab(shared).current(), pair('Observatory', 106, 'Alice'));
-  a.type(301); a.name('Bob', true);
-  assert.deepEqual(a.reload().current(), pair('Observatory', 301, 'Bob'));
+  a.type(501); a.name('Bob', true);
+  assert.deepEqual(a.reload().current(), pair('Observatory', 501, 'Bob'));
   assert.deepEqual(selected(shared), pair('Observatory', 106, 'Alice'), 'the full setup must be valid before sharing');
 });
 
@@ -165,7 +165,7 @@ test('corrupt or obsolete records fall back without breaking the page', () => {
     assert.deepEqual(openTab(shared, storage([[selectionKey, bad]])).current(), pair('Observatory', 106));
     assert.deepEqual(openTab(storage([[selectionKey, bad]])).current(), pair('The Arc', 101, ''));
   }
-  assert.deepEqual(openTab(storage([[selectionKey, JSON.stringify(pair('The Arc', 301))]])).current(), pair('The Arc', 101, ''));
+  assert.deepEqual(openTab(storage([[selectionKey, JSON.stringify(pair('The Arc', 501))]])).current(), pair('The Arc', 101, ''));
 });
 
 test('blocked storage does not stop calculating or copying', async () => {

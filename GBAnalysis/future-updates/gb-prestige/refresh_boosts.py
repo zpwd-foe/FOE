@@ -15,10 +15,11 @@ SNAPSHOT = ROOT / 'data/boost-snapshot.json'
 SOURCE_URL = 'https://docs.google.com/spreadsheets/d/1Y4nFA5R8MLuWI1ACUHK9AfpWOYAGN3M_1Q5kCdYKDmA/edit?gid=528779517#gid=528779517'
 
 
-def extract_snapshot(workbook, data, retrieved_at):
+def extract_snapshot(workbook, data, retrieved_at, *, sheets=None, source_url=None):
     """Keep blanks and units from the source; do not recalculate its formulas."""
     workbook = Path(workbook)
-    sheets = read_workbook(workbook)
+    if sheets is None:
+        sheets = read_workbook(workbook)
     entries = []
     for building in data['buildings']:
         sheet = building['sourceSheet']
@@ -57,9 +58,10 @@ def extract_snapshot(workbook, data, retrieved_at):
             rows.append(row)
         entries.append({'id': building['id'], 'sheet': sheet, 'maxLevel': maximum, 'rows': rows})
     return {'schemaVersion': 1, 'source': {
-        'name': 'GB Update - Ubernerd', 'url': SOURCE_URL, 'retrievedAt': retrieved_at,
+        'name': workbook.name, 'retrievedAt': retrieved_at, **({'url': source_url} if source_url else {}),
+        'baseWorkbookSha256': data['source']['sha256'],
         'sha256': hashlib.sha256(workbook.read_bytes()).hexdigest(), 'sheetCount': len(sheets),
-        'method': 'Saved Google Sheets XLSX export values; boosts and attempt limits only. Formulas are not recalculated.'},
+        'method': 'Saved XLSX boost values and attempt limits from the building sheets and overview.'},
         'buildings': entries}
 
 
@@ -113,14 +115,14 @@ def apply_snapshot(data, snapshot):
         building['levels'] = list(range(1, maximum + 1))
     data['boostSource'] = deepcopy(snapshot['source'])
     data['date'] = snapshot['source']['retrievedAt'][:10]
-    data['methodology']['values'] = ('Boosts and attempt limits use the latest recorded Google Sheets export, '
+    data['methodology']['values'] = ('Boosts and attempt limits use the recorded workbook, '
         'with explicitly recorded user confirmations. Percent fractions are converted to displayed percentages. '
         'Missing cells remain null; display-time retention is marked with a warning.')
     data['methodology']['gaps'] = ('Gold is locked below 101. Boost rows extend to 500 for Gold buildings and '
         '200 for Copper-only buildings. User-confirmed Blue Galaxy Copper boosts and collection limits '
         'stay at their level-200 values above 200; the raw snapshot preserves the source blanks. '
         'Trailing missing boosts retain their last known value with a warning; internal gaps stay Not supplied. '
-        'Cost and base-reward coverage remains 1–300 for Gold and 1–200 for Copper-only. Costs are never carried forward.')
+        'Costs and base rewards cover levels 1–500 for Gold and 1–200 for Copper-only. Costs are never carried forward.')
     return data
 
 
@@ -130,11 +132,9 @@ def main():
     parser.add_argument('--retrieved-at', default=datetime.now(timezone.utc).isoformat(timespec='seconds'))
     args = parser.parse_args()
     data = json.loads((ROOT / 'data/guide-data.json').read_text())
-    snapshot = extract_snapshot(args.workbook, data, args.retrieved_at)
-    apply_snapshot(deepcopy(data), snapshot)  # Validate before replacing the recorded source.
-    from build_data import format_data, build
-    SNAPSHOT.write_text(format_data(snapshot))
-    build()
+    snapshot = extract_snapshot(args.workbook, data, args.retrieved_at, source_url=SOURCE_URL)
+    from build_data import save_guide
+    save_guide(data, snapshot)
     print(f'Refreshed boost data for {len(snapshot["buildings"])} buildings from {SOURCE_URL}')
 
 

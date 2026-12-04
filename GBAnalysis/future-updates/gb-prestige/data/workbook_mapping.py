@@ -61,11 +61,6 @@ SHEETS = {
 
 FIXED_ATTEMPT_SOURCES = {'LoA':'D23', 'SMB':'D38', 'RAH':'D56', 'VV1':'D86'}
 
-# These Copper buildings' resource costs are TBA in the Prestige announcement.
-# Do not treat their absent resource columns as free or reuse live-server costs.
-PENDING_UNLOCK_SHEETS = {'CENT', 'HYD', 'PEG', 'Cat', 'SW'}
-PENDING_UNLOCK_SOURCE = 'https://support.innogames.com/kb/ForgeOfEmpires/en_DK/6992/Great-Buildings-Prestige-redesigned-the-feature-overview'
-
 # Explicit corrections confirmed by the user, separate from saved sheet cells.
 CONFIRMED_BOOST_RANGES = {
     ('SHS', '58'): [{'fromLevel': 102, 'toLevel': 108, 'value': 4,
