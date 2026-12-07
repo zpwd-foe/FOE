@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from unittest import mock
 
+from build_dashboard import build_contribution_summary_payload
 from capture_evidence import load_capture_context, sha256
 from automation.build_pair import input_manifest
 from generate_contribution_dashboard import (
@@ -122,6 +123,54 @@ class CaptureAlignmentTests(unittest.TestCase):
         self.save_state()
         with self.assertRaisesRegex(ValueError, "All-goods inventory audit failed"):
             self.generate()
+
+    def test_medals_stay_separate_from_goods_across_captures_and_retries(self):
+        medals = []
+        for amount, minute in [(10_000, "07"), (90_000, "11"), (90_000, "15")]:
+            row = self.row(good="Medals", amount=amount, timestamp=f"8/27/2026 9:{minute}:00 PM")
+            row[2] = "00 - No age"
+            medals.append(row)
+        self.write_export(self.current, [*medals, *self.pending, self.included, self.baseline_row])
+        self.state["contributions"]["sha256"] = sha256(self.current)
+        self.save_state()
+
+        payload = self.generate()
+        audit = payload["meta"]["inventoryAudit"]
+        self.assertEqual((audit["pendingRecordCount"], audit["pendingSignedAmount"]), (2, 228))
+        self.assertEqual(payload["meta"]["medalRecordCount"], 3)
+        self.assertEqual([r[5] for r in payload["medalRecords"]], [90_000, 90_000, 10_000])
+        self.assertEqual(payload["meta"]["recordCount"], 4)
+        self.assertTrue(all(r[4] != "Medals" for r in payload["records"]))
+        summary = build_contribution_summary_payload(payload)
+        self.assertEqual({period["total"] for period in summary["periods"].values()}, {260})
+        first_output = self.output.read_bytes()
+        self.generate()
+        self.assertEqual(self.output.read_bytes(), first_output)
+
+        tomorrow = self.sources / "GuildTreasury-2026-08-28.csv"
+        fresh = self.row(amount=10, timestamp="8/28/2026 7:00:00 PM")
+        self.write_export(tomorrow, [fresh, *medals, *self.pending, self.included])
+        self.write_treasury(self.root / "input/stats-2026-08-28.csv", [365, 80, 100, 100, 100])
+        updated = self.generate()
+        self.assertEqual(updated["medalRecords"], payload["medalRecords"])
+        self.assertEqual(updated["meta"]["recordCount"], 5)
+        self.assertEqual(updated["meta"]["duplicateRecordCount"], 7)
+        self.assertEqual(updated["meta"]["inventoryAudit"]["carriedPendingSignedAmount"], 228)
+
+    def test_medal_exception_still_rejects_unknown_goods_and_real_inventory_mismatches(self):
+        for era, good in [("00 - No age", "Unknown currency"), ("24 - Stellar Age Discovery", "Medals")]:
+            with self.subTest(era=era, good=good):
+                row = self.row(good=good, timestamp="8/27/2026 9:07:00 PM")
+                row[2] = era
+                self.write_export(self.current, [row, self.included, self.baseline_row])
+                with self.assertRaisesRegex(ValueError, "goods absent from treasury"):
+                    audit_inventory_delta(self.baseline, self.current, self.before, self.after)
+        row = self.row(good="Medals", amount=1, timestamp="8/27/2026 9:07:00 PM")
+        row[2] = "00 - No age"
+        self.write_export(self.current, [row, self.included, self.baseline_row])
+        self.write_treasury(self.after, [108, 100, 100, 100, 100])
+        with self.assertRaisesRegex(ValueError, "Xenocrystals"):
+            audit_inventory_delta(self.baseline, self.current, self.before, self.after)
 
     def test_capture_minute_is_ambiguous_even_if_totals_could_be_made_to_balance(self):
         self.included[6] = "8/27/2026 9:11:00 PM"

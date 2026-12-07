@@ -10,6 +10,7 @@ import hashlib
 import json
 import re
 from collections import Counter
+from itertools import chain
 from pathlib import Path
 from typing import Sequence
 
@@ -134,6 +135,11 @@ def read_export(path: Path) -> list[dict[str, object]]:
     if not rows:
         raise ValueError("Contribution CSV contains no data rows")
     return sorted(rows, key=lambda row: row["timestamp"], reverse=True)
+
+
+def is_medal_transaction(row: dict[str, object]) -> bool:
+    """Forge Hammer logs Medals as a no-age currency outside the goods inventory."""
+    return row["era"] == "00 - No age" and row["good"] == "Medals"
 
 
 def record_key(row: dict[str, object]) -> tuple[object, ...]:
@@ -373,18 +379,22 @@ def audit_inventory_delta(
         dt.datetime.fromisoformat(str(capture_context["treasuryCapturedAt"]))
         if capture_context else None
     )
-    pending = [row for row in raw_current if row["timestamp"] > cutoff
-               and captured_at is not None and row["timestamp"] > captured_at]
+    def is_pending_good(row: dict[str, object]) -> bool:
+        return (captured_at is not None and row["timestamp"] > captured_at
+                and row["timestamp"] > cutoff and not is_medal_transaction(row))
+
+    pending = [row for row in raw_current if is_pending_good(row)]
     if pending:
         current_rows, _ = normalized_export(current_contribution, keep_mixed_production_after=captured_at)
-        pending = [row for row in current_rows if row["timestamp"] > cutoff and row["timestamp"] > captured_at]
+        pending = [row for row in current_rows if is_pending_good(row)]
     carried: list[dict[str, object]] = []
     baseline_audit = (baseline_payload or {}).get("meta", {}).get("inventoryAudit") or {}
     if baseline_audit.get("pendingRecordCount"):
         if not cached_audit_matches(baseline_payload, baseline_contribution, baseline_treasury):
             raise ValueError("Pending contribution history does not match the baseline CSV checksums")
         previous_capture = dt.datetime.fromisoformat(baseline_audit["timeAlignment"]["treasuryCapturedAt"])
-        carried = [row for row in payload_rows(baseline_payload) if row["timestamp"] > previous_capture]
+        carried = [row for row in baseline_rows
+                   if row["timestamp"] > previous_capture and not is_medal_transaction(row)]
         if (len(carried) != baseline_audit["pendingRecordCount"]
                 or sum(int(row["amount"]) for row in carried) != baseline_audit["pendingSignedAmount"]
                 or any(row["timestamp"] > cutoff for row in carried)):
@@ -396,13 +406,14 @@ def audit_inventory_delta(
             raise ValueError("Treasury capture predates the closed contribution baseline")
         boundary = captured_at.replace(second=0, microsecond=0)
         if pending and any(row["timestamp"].replace(second=0, microsecond=0) == boundary
-                           for row in [*raw_current, *carried]):
+                           for row in chain(raw_current, carried) if not is_medal_transaction(row)):
             raise ValueError("Contribution timestamps in the treasury capture minute are ambiguous")
         if any(row["timestamp"] > captured_at for row in carried):
             raise ValueError("New treasury capture still predates pending baseline contributions")
 
     def in_current_interval(row: dict[str, object]) -> bool:
-        return row["timestamp"] > cutoff and (captured_at is None or row["timestamp"] <= captured_at)
+        return (row["timestamp"] > cutoff and (captured_at is None or row["timestamp"] <= captured_at)
+                and not is_medal_transaction(row))
 
     baseline_goods, baseline_snapshots = read_treasury_export(baseline_treasury)
     current_goods, current_snapshots = read_treasury_export(current_treasury)
@@ -512,7 +523,8 @@ def audit_inventory_delta(
             candidates = distinct_boundary_rows(baseline_rows, raw_current, cutoff)
             candidate_delta = contribution_delta.copy()
             for row in candidates:
-                candidate_delta[str(row["good"])] += int(row["amount"])
+                if not is_medal_transaction(row):
+                    candidate_delta[str(row["good"])] += int(row["amount"])
             candidate_per_age, candidate_mismatches = compare_delta(candidate_delta)
             if candidates and not candidate_mismatches and not (set(candidate_delta) - set(current_goods)):
                 boundary_rows = candidates
@@ -537,7 +549,7 @@ def audit_inventory_delta(
         "carriedPendingRecordCount": len(carried),
         "carriedPendingSignedAmount": sum(int(row["amount"]) for row in carried),
         "recoveredBoundaryRecordCount": len(boundary_rows),
-        "recoveredBoundarySignedAmount": sum(int(row["amount"]) for row in boundary_rows),
+        "recoveredBoundarySignedAmount": sum(int(row["amount"]) for row in boundary_rows if not is_medal_transaction(row)),
         "cutoffTimestamp": cutoff.isoformat(timespec="seconds"),
         "goodsChecked": len(current_goods),
         "agesChecked": len(per_age),
@@ -634,33 +646,31 @@ def build_payload(
     timestamps = [row["timestamp"] for row in rows]
     first = min(timestamps)
     latest = max(timestamps)
-    player_ids = {str(row["playerId"]) for row in rows}
+    # Public goods totals and player details consume only the goods records.
+    goods_records = []
+    medal_records = []
+    for row in rows:
+        bucket = medal_records if is_medal_transaction(row) else goods_records
+        bucket.append([
+            row["timestamp"].isoformat(timespec="seconds"), row["playerId"], row["playerName"],
+            row["era"], row["good"], row["amount"], row["message"],
+        ])
     return {
         "meta": {
             "guildName": guild_name.strip() or "Guild",
             "firstTimestamp": first.isoformat(timespec="seconds"),
             "latestTimestamp": latest.isoformat(timespec="seconds"),
             "availableDays": (latest.date() - first.date()).days + 1,
-            "recordCount": len(rows),
-            "playerCount": len(player_ids),
+            "recordCount": len(goods_records),
+            "playerCount": len({record[1] for record in goods_records}),
+            "medalRecordCount": len(medal_records),
             "sourceFileCount": len(source_files or []),
             "sourceFiles": [path.name for path in source_files or []],
             "duplicateRecordCount": duplicate_count,
             "inventoryAudit": inventory_audit,
         },
-        # Compact arrays keep the no-runtime static payload substantially smaller.
-        "records": [
-            [
-                row["timestamp"].isoformat(timespec="seconds"),
-                row["playerId"],
-                row["playerName"],
-                row["era"],
-                row["good"],
-                row["amount"],
-                row["message"],
-            ]
-            for row in rows
-        ],
+        "records": goods_records,
+        "medalRecords": medal_records,
     }
 
 
@@ -739,7 +749,7 @@ def read_existing_payload(path: Path) -> dict[str, object] | None:
 
 def payload_rows(payload: dict[str, object]) -> list[dict[str, object]]:
     rows: list[dict[str, object]] = []
-    for record in payload.get("records", []):
+    for record in chain(payload.get("records", []), payload.get("medalRecords", [])):
         if not isinstance(record, list) or len(record) != 7:
             raise ValueError("Existing contribution payload has an invalid record")
         rows.append(
@@ -756,6 +766,8 @@ def payload_rows(payload: dict[str, object]) -> list[dict[str, object]]:
         )
     if not rows:
         raise ValueError("Existing contribution payload contains no records")
+    if payload.get("medalRecords"):
+        rows.sort(key=lambda row: row["timestamp"], reverse=True)
     return rows
 
 
@@ -896,7 +908,8 @@ def main() -> None:
                 )
                 old_meta = existing_payload["meta"]
                 raw_current_count = len(read_export(current_contribution))
-                added_count = len(rows) - len(existing_payload["records"])
+                previous_count = len(existing_payload["records"]) + len(existing_payload.get("medalRecords", []))
+                added_count = len(rows) - previous_count
                 duplicate_count = (
                     int(old_meta.get("duplicateRecordCount", 0))
                     + raw_current_count
