@@ -1,6 +1,21 @@
 {
   "resources": [
     {
+      "slug": "girl-scout-cookie-drop",
+      "title": "Girl Scout Cookie Drop",
+      "shortTitle": "Girl Scout Cookie Drop",
+      "description": "Win six packages of cookies alongside the usual 2,500 FP. The second annual Cookie Drop is planned for the GE rounds starting January 5 and January 12, 2027.",
+      "category": "Guild Expedition",
+      "status": "Special event",
+      "owner": "Guardians of Elysium",
+      "effectiveDate": "GE rounds starting January 5 and January 12, 2027 (tentative event)",
+      "lastReviewed": "December 9, 2026",
+      "version": "1.0",
+      "audience": "All GoE guild members",
+      "contentFile": "girl-scout-cookie-drop.html",
+      "layout": "event"
+    },
+    {
       "slug": "road-efficiency",
       "title": "Road Efficiency",
       "shortTitle": "Road Efficiency",

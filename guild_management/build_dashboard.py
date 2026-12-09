@@ -940,16 +940,17 @@ def publish_dashboard(
     }
     resource_template = read_text(SITE_DIR / "pages" / "resource.html")
     for resource in resources:
+        slug = str(resource["slug"])
         layout = str(resource.get("layout", "policy"))
         additional_styles = ()
         article = render(
             read_text(SITE_DIR / "content" / str(resource["contentFile"])),
             resource_assets,
         )
-        if layout == "chronicle":
+        if layout in {"chronicle", "event"}:
             resource_content = article
-            main_class = "shell shell--chronicle"
-            additional_styles = (resource_assets["guild_chronicle_asset"],)
+            main_class = f"shell shell--{layout}"
+            additional_styles = (resource_assets[f"{slug.replace('-', '_')}_asset"],)
         elif layout == "dashboard":
             resource_content = article
             main_class = "shell shell--gbg-dashboard"
@@ -977,7 +978,6 @@ def publish_dashboard(
                 },
             )
             main_class = "shell shell--policy shell--guide" if layout == "guide" else "shell shell--policy"
-        slug = str(resource["slug"])
         write_text(
             output_dir / "resources" / slug / "index.html",
             page(
