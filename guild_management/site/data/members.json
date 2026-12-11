@@ -41,11 +41,19 @@
       "status": "current"
     },
     {
+      "id": "us24-857332837",
+      "name": "BlaQuenest",
+      "playerId": "857332837",
+      "joinedOn": "2026-12-10",
+      "status": "current"
+    },
+    {
       "id": "us24-852925920",
       "name": "Bulgoki",
       "playerId": "852925920",
       "joinedOn": "2024-11-07",
-      "status": "current"
+      "status": "former",
+      "departedOn": "2026-12-10"
     },
     {
       "id": "us24-13635543",
@@ -102,7 +110,8 @@
       "name": "GinnyR",
       "playerId": "857244717",
       "joinedOn": "2026-10-15",
-      "status": "current"
+      "status": "former",
+      "departedOn": "2026-12-08"
     },
     {
       "id": "us24-850068349",
@@ -254,7 +263,8 @@
       "name": "Princess Pomp",
       "playerId": "14711031",
       "joinedOn": "2026-11-05",
-      "status": "current"
+      "status": "former",
+      "departedOn": "2026-12-01"
     },
     {
       "id": "us24-9973727",
@@ -268,7 +278,8 @@
       "name": "Rolf Joergensen",
       "playerId": "857297839",
       "joinedOn": "2026-11-17",
-      "status": "current"
+      "status": "former",
+      "departedOn": "2026-12-08"
     },
     {
       "id": "us24-856213206",

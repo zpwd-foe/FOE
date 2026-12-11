@@ -621,6 +621,16 @@ departures were found. The shared roster has 48 current members and four former
 members. Historical date differences caused by the retired Eastern conversion
 were reviewed and preserved under the existing date policy.
 
+On 2026-12-10, the roster was refreshed against Foestats data dated 2026-12-10.
+BlaQuenest (`857332837`) was added with a join date of 2026-12-10. Princess Pomp
+was marked as former with a departure date of 2026-12-01; GinnyR and Rolf
+Joergensen departed on 2026-12-08. Guild leadership confirmed that Bulgoki
+(`852925920`) deleted his city and departed on 2026-12-10. His recorded join date
+remains 2024-11-07. WeRBorg's reserved entry remains unchanged despite source
+departure evidence. The source lists 44 current members. Including Borg gives
+45 current roster members and eight former members, all with known join dates. Existing
+confirmed dates, names, taglines, and historical date anchors were preserved.
+
 Leadership reserved WeRBorg’s (`852268218`) seat during his educational field
 trip to Corner Bar. Keep him current with `seatReserved: true`, preserving his
 2022-03-10 join date and original tagline, even if a later source lists a

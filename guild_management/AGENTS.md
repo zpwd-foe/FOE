@@ -20,5 +20,13 @@ Use `--override-reserved-seat 852268218` only when the user explicitly authorize
 changing Borg's entry. Normal roster-refresh and publish requests do not grant
 that authorization.
 
+## Members missing from Foestats
+
+On every roster refresh, review the helper's `retainedMissing` list. If a
+current roster member is missing from Foestats and has no confirmed departure,
+ask the user to verify that member's status and departure date before changing
+the entry. Always prompt for these cases, including possible city deletions.
+Keep the entry current while waiting and continue with confirmed changes.
+
 Avoid em dashes in website text. Use 16px main text and at least 14px supporting
 reading text; compact badges and chart labels may use smaller sizes.
