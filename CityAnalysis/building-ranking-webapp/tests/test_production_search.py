@@ -87,6 +87,15 @@ class BlueprintProductionClassificationTests(unittest.TestCase):
 
 
 class MotivatedProductionTests(unittest.TestCase):
+    def test_tholos_numbered_bundles_count_once_as_current_age_goods(self) -> None:
+        fixture = Path(__file__).parent / "fixtures" / "tholos-of-idols-2026-12-17.json"
+        entity = model.load_payload(str(fixture))["CityEntities"]["W_MultiAge_SportBonus18j"]
+        attrs = model.extract_attributes(entity, "SpaceAgeJupiterMoon", 16)
+
+        self.assertEqual(attrs["prod_resource_all_goods_of_age"], 15)
+        self.assertEqual(attrs[model.PROD_GOODS_ATTR], 15)
+        self.assertFalse(any(key.startswith("prod_resource_random_good_of_age_") for key in attrs))
+
     def test_motivation_only_resources_are_included_in_daily_production(self) -> None:
         entity = {
             "components": {

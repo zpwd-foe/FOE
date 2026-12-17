@@ -92,7 +92,7 @@ XLSX_MAIN_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 XLSX_REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 PACKAGE_REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
 # Increment this version before each pushed code change to this workbook generator.
-WORKBOOK_VERSION = "1.0.66"
+WORKBOOK_VERSION = "1.0.67"
 DEFAULT_ESTIMATED_FP_PRODUCTION = 30000.0
 DEFAULT_ESTIMATED_GOODS_PRODUCTION = 20000.0
 DEFAULT_ESTIMATED_SPECIAL_GOODS_PRODUCTION = 120.0
@@ -127,17 +127,35 @@ ALL_BUILDING_CATEGORIES = "All Building Categories"
 CULTURAL_SETTLEMENT_REWARDS = "Cultural Settlement Rewards"
 CARE_2026_EVENT_REWARDS = "CARE 2026 Event Rewards"
 FALL_2026_EVENT_REWARDS = "FALL 2026 Event Rewards"
+WILD_2027_EVENT_REWARDS = "WILD 2027 Event Rewards"
 # Upgrades can retain the original building's event/year in their entity IDs.
 # Match individual names so earlier levels keep their original event. Sources
 # and regression cases live in building-ranking-webapp/config/event-category-reviews.json.
 BUILDING_CATEGORY_CORRECTIONS = {
+    # Migrated SportBonus IDs span both Forge Bowl and Soccer Cup releases.
+    # Only generate exact names for the levels in the reviewed reward lists.
+    **{
+        f"{name.casefold()} - lv. {level}": (f"{name} - Lv. {level}", category)
+        for name, last_level, category in (
+            ("Pillar of Heroes", 7, "BOWL 2018 Event Rewards"),
+            ("Tholos of Idols", 10, "CUP 2018 Event Rewards"),
+            ("Colossus", 10, "BOWL 2019 Event Rewards"),
+            ("Olympic Treasury", 10, "BOWL 2020 Event Rewards"),
+        )
+        for level in range(1, last_level + 1)
+    },
+    "arena of victors": ("Arena of Victors", "BOWL 2018 Event Rewards"),
     "ascended eerie delirium coaster": ("Ascended Eerie Delirium Coaster", "HAL 2026 Event Rewards"),
     "ascended elysian whisperwood watermill": ("Ascended Elysian Whisperwood Watermill", "FELL 2026 Event Rewards"),
     "ascended golden crops feast": ("Ascended Golden Crops Feast", FALL_2026_EVENT_REWARDS),
+    "ascended zhulin panda shrine": ("Ascended Zhulin Panda Shrine", WILD_2027_EVENT_REWARDS),
     "astral airship": ("Astral Airship", "ANNI 2025 Event Rewards"),
+    "athlete living quarters": ("Athlete Living Quarters", "BOWL 2018 Event Rewards"),
     "azalea windmill": ("Azalea Windmill", CARE_2026_EVENT_REWARDS),
+    "bamboo crossing": ("Bamboo Crossing", WILD_2027_EVENT_REWARDS),
     "bougainvillea windmill": ("Bougainvillea Windmill", CARE_2026_EVENT_REWARDS),
     "celestial airship": ("Celestial Airship", "ANNI 2025 Event Rewards"),
+    "contestants' estate": ("Contestants' Estate", "CUP 2018 Event Rewards"),
     "eerie abandoned asylum": ("Eerie Abandoned Asylum", "HAL 2024 Event Rewards"),
     "eerie delirium coaster": ("Eerie Delirium Coaster", "HAL 2026 Event Rewards"),
     "elysian whisperwood watermill": ("Elysian Whisperwood Watermill", "FELL 2026 Event Rewards"),
@@ -146,6 +164,7 @@ BUILDING_CATEGORY_CORRECTIONS = {
     "everbloom fiore village": ("Everbloom Fiore Village", "FELL 2025 Event Rewards"),
     "evergreen fiore village": ("Evergreen Fiore Village", "FELL 2025 Event Rewards"),
     "flower trail": ("Flower Trail", CARE_2026_EVENT_REWARDS),
+    "forge bowl trophy": ("Forge Bowl Trophy", "BOWL 2018 Event Rewards"),
     "forgotten druid temple": ("Forgotten Druid Temple", "PAT 2026 Event Rewards"),
     "golden crops feast": ("Golden Crops Feast", FALL_2026_EVENT_REWARDS),
     "golden crops harvest": ("Golden Crops Harvest", FALL_2026_EVENT_REWARDS),
@@ -156,6 +175,7 @@ BUILDING_CATEGORY_CORRECTIONS = {
     "joyful nutcracker guardhouse": ("Joyful Nutcracker Guardhouse", "WIN 2023 Event Rewards"),
     "ketebo candy delights": ("Ketebo Candy Delights", "WIN 2023 Event Rewards"),
     "lost druid temple": ("Lost Druid Temple", "PAT 2026 Event Rewards"),
+    "lotus flower lagoon": ("Lotus Flower Lagoon", WILD_2027_EVENT_REWARDS),
     "mad scientist’s den": ("Mad Scientist’s Den", "HAL 2025 Event Rewards"),
     "mad scientist’s dominion": ("Mad Scientist’s Dominion", "HAL 2025 Event Rewards"),
     "mad scientist’s lair": ("Mad Scientist’s Lair", "HAL 2025 Event Rewards"),
@@ -165,9 +185,11 @@ BUILDING_CATEGORY_CORRECTIONS = {
     "mythical manor": ("Mythical Manor", "FELL 2024 Event Rewards"),
     "noble cider mill": ("Noble Cider Mill", "FALL 2025 Event Rewards"),
     "olive trail": ("Olive Trail", CARE_2026_EVENT_REWARDS),
+    "ornate baths": ("Ornate Baths", "CUP 2018 Event Rewards"),
     "phantom abandoned asylum": ("Phantom Abandoned Asylum", "HAL 2024 Event Rewards"),
     "pirate king's conquest villa": ("Pirate King's Conquest Villa", "SUM 2025 Event Rewards"),
     "pristine sunflower oil press": ("Pristine Sunflower Oil Press", "FALL 2024 Event Rewards"),
+    "purple bamboo garden": ("Purple Bamboo Garden", WILD_2027_EVENT_REWARDS),
     "radiant flamingo paradise": ("Radiant Flamingo Paradise", "WILD 2026 Event Rewards"),
     "regal cider mill": ("Regal Cider Mill", "FALL 2025 Event Rewards"),
     "rocky trail": ("Rocky Trail", CARE_2026_EVENT_REWARDS),
@@ -175,6 +197,9 @@ BUILDING_CATEGORY_CORRECTIONS = {
     "serene bear mountain": ("Serene Bear Mountain", "WILD 2025 Event Rewards"),
     "serene eagle mountain": ("Serene Eagle Mountain", "WILD 2025 Event Rewards"),
     "serene moose mountain": ("Serene Moose Mountain", "WILD 2025 Event Rewards"),
+    "shrine of awe": ("Shrine of Awe", "EASTER 2015 Event Rewards"),
+    "shrine of inspiration": ("Shrine of Inspiration", "EASTER 2016 Event Rewards"),
+    "shrine of knowledge": ("Shrine of Knowledge", "EASTER 2014 Event Rewards"),
     "supreme cider mill": ("Supreme Cider Mill", "FALL 2025 Event Rewards"),
     "ted's blissful choc": ("Ted's Blissful Choc", "WIN 2023 Event Rewards"),
     "the charcoal limited express": ("The Charcoal Limited Express", "WIN 2025 Event Rewards"),
@@ -184,10 +209,13 @@ BUILDING_CATEGORY_CORRECTIONS = {
     "valiant knights pavilion": ("Valiant Knights Pavilion", "FELL 2024 Event Rewards"),
     "vintage cider mill": ("Vintage Cider Mill", "FALL 2025 Event Rewards"),
     "wheat trail": ("Wheat Trail", CARE_2026_EVENT_REWARDS),
+    "winners' plaza - lv. 1": ("Winners' Plaza - Lv. 1", "BOWL 2018 Event Rewards"),
+    "winners' plaza - lv. 2": ("Winners' Plaza - Lv. 2", "CUP 2020 Event Rewards"),
     "world expo": ("World Expo", "ANNI 2026 Event Rewards"),
     "yukitomo imperial": ("Yukitomo Imperial", "WIN 2025 Event Rewards"),
     "yukitomo imperial sky residence": ("Yukitomo Imperial Sky Residence", "WIN 2025 Event Rewards"),
     "zephyr airship": ("Zephyr Airship", "ANNI 2025 Event Rewards"),
+    "zhulin panda shrine": ("Zhulin Panda Shrine", WILD_2027_EVENT_REWARDS),
 }
 QI_FIGHTER_ROLE_CELL = "$B$10"
 FIGHTING_GBG_GE_FOCUS_CELL = "$B$13"
@@ -454,6 +482,10 @@ CORE_RESOURCES = {
 RESOURCE_ATTR_ALIASES = {
     "each_special_goods_up_to_age": "special_goods_up_to_age",
     "random_good_of_age": "all_goods_of_age",
+    # Tholos of Idols lists each current-age goods bundle separately.
+    "random_good_of_age_1": "all_goods_of_age",
+    "random_good_of_age_2": "all_goods_of_age",
+    "random_good_of_age_3": "all_goods_of_age",
     "random_good_of_next_age": "all_goods_of_next_age",
     "random_good_of_previous_age": "all_goods_of_previous_age",
     "random_special_good_up_to_age": "special_goods_up_to_age",

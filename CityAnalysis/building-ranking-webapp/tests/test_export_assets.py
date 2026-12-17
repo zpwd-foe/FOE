@@ -130,6 +130,18 @@ class ExportAssetTests(unittest.TestCase):
             for case in cases
             for original in case["originals"]
         }
+        reviewed = {**expected, **originals}
+        # Keep platinum and ascended upgrades and the original Panda chain rankable.
+        ranked = {
+            "W_MultiAge_HAL24A11", "W_MultiAge_HAL24A12",
+            "W_MultiAge_FELL24A11", "W_MultiAge_FELL24A12",
+            "W_MultiAge_WILD23A9", "W_MultiAge_WILD23A10",
+            "W_MultiAge_WILD23A11", "W_MultiAge_WILD23A12",
+            "W_MultiAge_WILD23B1", "W_MultiAge_WILD23B2",
+            "W_MultiAge_WILD23C1", "W_MultiAge_WILD23C2",
+            "W_MultiAge_WILD23D1", "W_MultiAge_WILD23D2",
+        }
+        self.assertTrue(ranked.issubset(reviewed))
         data_dir = WEBAPP_ROOT / "data"
         core = json.loads((data_dir / "ranking-core.json").read_text(encoding="utf-8"))
         for case in cases:
@@ -138,18 +150,10 @@ class ExportAssetTests(unittest.TestCase):
             for directory in ("ages", "city-ages"):
                 payload = json.loads((data_dir / directory / f"{age}.json").read_text(encoding="utf-8"))
                 records = {record["entityId"]: record for record in payload["records"]}
-                # These platinum and ascended variants must remain independently rankable.
-                required = (
-                    {**expected, **originals}
-                    if directory == "city-ages"
-                    else {key: expected[key] for key in (
-                        "W_MultiAge_HAL24A11", "W_MultiAge_HAL24A12",
-                        "W_MultiAge_FELL24A11", "W_MultiAge_FELL24A12",
-                    )}
-                )
+                required = reviewed.keys() if directory == "city-ages" else ranked
                 with self.subTest(age=age, directory=directory):
-                    self.assertTrue(set(required).issubset(records))
-                for entity_id, case in {**expected, **originals}.items():
+                    self.assertTrue(required <= records.keys())
+                for entity_id, case in reviewed.items():
                     if entity_id not in records:
                         continue
                     with self.subTest(age=age, directory=directory, entity_id=entity_id):

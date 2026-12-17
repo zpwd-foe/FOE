@@ -1,5 +1,107 @@
 [
   {
+    "category": "WILD 2027 Event Rewards",
+    "source": "https://support.innogames.com/kb/ForgeOfEmpires/en_DK/7022/Wildlife-Event-2027-Mechanics",
+    "upgrades": [
+      {
+        "entityId": "W_MultiAge_WILD27A1",
+        "name": "Lion Grounds - Lv. 1"
+      },
+      {
+        "entityId": "W_MultiAge_WILD27A2",
+        "name": "Lion Grounds - Lv. 2"
+      },
+      {
+        "entityId": "W_MultiAge_WILD27A3",
+        "name": "Lion Grounds - Lv. 3"
+      },
+      {
+        "entityId": "W_MultiAge_WILD27A4",
+        "name": "Lion Grounds - Lv. 4"
+      },
+      {
+        "entityId": "W_MultiAge_WILD27A5",
+        "name": "Lion Grounds - Lv. 5"
+      },
+      {
+        "entityId": "W_MultiAge_WILD27A6",
+        "name": "Lion Grounds - Lv. 6"
+      },
+      {
+        "entityId": "W_MultiAge_WILD27A7",
+        "name": "Lion Grounds - Lv. 7"
+      },
+      {
+        "entityId": "W_MultiAge_WILD27A8",
+        "name": "Lion Grounds - Lv. 8"
+      }
+    ],
+    "originals": []
+  },
+  {
+    "category": "WILD 2027 Event Rewards",
+    "source": "https://support.innogames.com/kb/ForgeOfEmpires/en_DK/7023/Wildlife-Event-2027-Rewards",
+    "upgrades": [
+      {
+        "entityId": "W_MultiAge_WILD27A9",
+        "name": "Noble Lion Territory"
+      },
+      {
+        "entityId": "W_MultiAge_WILD27A10",
+        "name": "Majestic Lion Kingdom"
+      },
+      {
+        "entityId": "W_MultiAge_WILD27B1",
+        "name": "Acacia Canopy"
+      },
+      {
+        "entityId": "W_MultiAge_WILD27B2",
+        "name": "Ascended Acacia Canopy"
+      },
+      {
+        "entityId": "W_MultiAge_WILD27C1",
+        "name": "Meerkat Watch"
+      },
+      {
+        "entityId": "W_MultiAge_WILD27C2",
+        "name": "Ascended Meerkat Watch"
+      },
+      {
+        "entityId": "W_MultiAge_WILD27D1",
+        "name": "Grand Giraffe Oasis"
+      },
+      {
+        "entityId": "W_MultiAge_WILD27E1",
+        "name": "Aardvark Mound - Lv. 1"
+      },
+      {
+        "entityId": "W_MultiAge_WILD27E2",
+        "name": "Aardvark Mound - Lv. 2"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23A11",
+        "name": "Zhulin Panda Shrine"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23A12",
+        "name": "Ascended Zhulin Panda Shrine"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23B2",
+        "name": "Bamboo Crossing"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23C2",
+        "name": "Purple Bamboo Garden"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23D2",
+        "name": "Lotus Flower Lagoon"
+      }
+    ],
+    "originals": []
+  },
+  {
     "category": "WIN 2026 Event Rewards",
     "source": "https://support.innogames.com/kb/ForgeOfEmpires/en_DK/7027/Winter-Event-2026-Rewards",
     "upgrades": [
@@ -513,5 +615,332 @@
         "category": "WIN 2022 Event Rewards"
       }
     ]
+  },
+  {
+    "category": "WILD 2023 Event Rewards",
+    "source": "https://devtrackers.gg/forge-of-empires/p/4ff86ca6-wildlife-event-2023",
+    "upgrades": [],
+    "originals": [
+      {
+        "entityId": "W_MultiAge_WILD23A1",
+        "name": "Panda Reserve - Lv. 1",
+        "category": "WILD 2023 Event Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23A2",
+        "name": "Panda Reserve - Lv. 2",
+        "category": "WILD 2023 Event Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23A3",
+        "name": "Panda Reserve - Lv. 3",
+        "category": "WILD 2023 Event Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23A4",
+        "name": "Panda Reserve - Lv. 4",
+        "category": "WILD 2023 Event Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23A5",
+        "name": "Panda Reserve - Lv. 5",
+        "category": "WILD 2023 Event Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23A6",
+        "name": "Panda Reserve - Lv. 6",
+        "category": "WILD 2023 Event Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23A7",
+        "name": "Panda Reserve - Lv. 7",
+        "category": "WILD 2023 Event Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23A8",
+        "name": "Panda Reserve - Lv. 8",
+        "category": "WILD 2023 Event Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23A9",
+        "name": "Panda Reserve - Lv. 9",
+        "category": "WILD 2023 Event Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23A10",
+        "name": "Panda Shrine",
+        "category": "WILD 2023 Event Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23B1",
+        "name": "Bamboo Bridge",
+        "category": "WILD 2023 Event Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23C1",
+        "name": "Purple Bamboo Park",
+        "category": "WILD 2023 Event Rewards"
+      },
+      {
+        "entityId": "W_MultiAge_WILD23D1",
+        "name": "Lotus Flower Lake",
+        "category": "WILD 2023 Event Rewards"
+      }
+    ]
+  },
+  {
+    "category": "BOWL 2020 Event Rewards",
+    "source": "https://calculatorsworld.com/games/forge-of-empire-forge-bowl-2020/",
+    "upgrades": [
+      {
+        "entityId": "W_MultiAge_SportBonus20a",
+        "name": "Olympic Treasury - Lv. 1"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus20b",
+        "name": "Olympic Treasury - Lv. 2"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus20c",
+        "name": "Olympic Treasury - Lv. 3"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus20d",
+        "name": "Olympic Treasury - Lv. 4"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus20e",
+        "name": "Olympic Treasury - Lv. 5"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus20f",
+        "name": "Olympic Treasury - Lv. 6"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus20g",
+        "name": "Olympic Treasury - Lv. 7"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus20h",
+        "name": "Olympic Treasury - Lv. 8"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus20i",
+        "name": "Olympic Treasury - Lv. 9"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus20j",
+        "name": "Olympic Treasury - Lv. 10"
+      }
+    ],
+    "originals": []
+  },
+  {
+    "category": "CUP 2020 Event Rewards",
+    "source": "https://newsroom.innogames.com/the-ball-must-roll-forge-of-empires-kicks-off-the-soccer-cup-2020",
+    "upgrades": [
+      {
+        "entityId": "W_MultiAge_SportBonus17bCulture",
+        "name": "Winners' Plaza - Lv. 2"
+      }
+    ],
+    "originals": []
+  },
+  {
+    "category": "BOWL 2019 Event Rewards",
+    "source": "https://us0.forgeofempires.com/page/media/news/forge%2Bbowl%2B2019/",
+    "upgrades": [
+      {
+        "entityId": "W_MultiAge_SportBonus19a",
+        "name": "Colossus - Lv. 1"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus19b",
+        "name": "Colossus - Lv. 2"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus19c",
+        "name": "Colossus - Lv. 3"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus19d",
+        "name": "Colossus - Lv. 4"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus19e",
+        "name": "Colossus - Lv. 5"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus19f",
+        "name": "Colossus - Lv. 6"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus19g",
+        "name": "Colossus - Lv. 7"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus19h",
+        "name": "Colossus - Lv. 8"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus19i",
+        "name": "Colossus - Lv. 9"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus19j",
+        "name": "Colossus - Lv. 10"
+      }
+    ],
+    "originals": []
+  },
+  {
+    "category": "BOWL 2018 Event Rewards",
+    "source": "https://forgeofempires.fandom.com/wiki/2018_Forge_Bowl_Event",
+    "upgrades": [
+      {
+        "entityId": "W_MultiAge_SportBonus17",
+        "name": "Athlete Living Quarters"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus17Culture",
+        "name": "Winners' Plaza - Lv. 1"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus17Decoration",
+        "name": "Forge Bowl Trophy"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus17Production",
+        "name": "Arena of Victors"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus17a",
+        "name": "Pillar of Heroes - Lv. 1"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus17b",
+        "name": "Pillar of Heroes - Lv. 2"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus17c",
+        "name": "Pillar of Heroes - Lv. 3"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus17d",
+        "name": "Pillar of Heroes - Lv. 4"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus17e",
+        "name": "Pillar of Heroes - Lv. 5"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus17f",
+        "name": "Pillar of Heroes - Lv. 6"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus17g",
+        "name": "Pillar of Heroes - Lv. 7"
+      }
+    ],
+    "originals": []
+  },
+  {
+    "category": "CUP 2018 Event Rewards",
+    "source": "https://calculatorsworld.com/games/forge-of-empire-soccer-cup-2018-quest-lines-and-tips/",
+    "upgrades": [
+      {
+        "entityId": "W_MultiAge_SportBonus18",
+        "name": "Contestants' Estate"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus18Culture",
+        "name": "Ornate Baths"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus18a",
+        "name": "Tholos of Idols - Lv. 1"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus18b",
+        "name": "Tholos of Idols - Lv. 2"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus18c",
+        "name": "Tholos of Idols - Lv. 3"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus18d",
+        "name": "Tholos of Idols - Lv. 4"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus18e",
+        "name": "Tholos of Idols - Lv. 5"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus18f",
+        "name": "Tholos of Idols - Lv. 6"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus18g",
+        "name": "Tholos of Idols - Lv. 7"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus18h",
+        "name": "Tholos of Idols - Lv. 8"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus18i",
+        "name": "Tholos of Idols - Lv. 9"
+      },
+      {
+        "entityId": "W_MultiAge_SportBonus18j",
+        "name": "Tholos of Idols - Lv. 10"
+      }
+    ],
+    "originals": []
+  },
+  {
+    "category": "EASTER 2016 Event Rewards",
+    "source": "https://newsroom.innogames.com/an-egg-stra-big-hunt-innogames-announces-new-in-game-easter-events",
+    "upgrades": [
+      {
+        "entityId": "W_MultiAge_EasterBonus16",
+        "name": "Shrine of Inspiration"
+      }
+    ],
+    "originals": []
+  },
+  {
+    "category": "EASTER 2015 Event Rewards",
+    "source": "https://forgeofempires.fandom.com/wiki/Special_Buildings#2015",
+    "upgrades": [
+      {
+        "entityId": "W_MultiAge_EasterBonus6",
+        "name": "Shrine of Awe"
+      }
+    ],
+    "originals": []
+  },
+  {
+    "category": "EASTER 2014 Event Rewards",
+    "source": "https://forgeofempires.fandom.com/wiki/Shrine_of_Knowledge",
+    "upgrades": [
+      {
+        "entityId": "W_MultiAge_EasterBonus5",
+        "name": "Shrine of Knowledge"
+      }
+    ],
+    "originals": []
+  },
+  {
+    "category": "Other Buildings",
+    "source": "https://support.innogames.com/kb/ForgeOfEmpires/en_DK/1040",
+    "upgrades": [
+      {
+        "entityId": "W_MultiAge_EasterBonus5b",
+        "name": "Shrine of Knowledge - Lv. 2"
+      }
+    ],
+    "originals": []
   }
 ]
