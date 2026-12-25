@@ -631,6 +631,25 @@ departure evidence. The source lists 44 current members. Including Borg gives
 45 current roster members and eight former members, all with known join dates. Existing
 confirmed dates, names, taglines, and historical date anchors were preserved.
 
+On 2026-12-24, the [Foestats guild page](https://foestats.com/us/us24/guilds/2516)
+listed 44 current members, including Lilchick989. JudgeJuryAGDAPros
+(`21124462`) joined on 2026-12-24. Foestats dates 427troy's return to
+2026-12-20. [ScoreDB's guild history](https://foe.scoredb.io/US24/Player/854838909/History)
+records the return on 2026-12-22 and shows no intervening guild. Keep the
+original 2026-02-14 join date for 427troy (`854838909`).
+[Tiberius the Fisher](https://foe.scoredb.io/US24/Player/19909277/History)
+left on 2026-12-22. Leadership confirmed that lord pea (`856113398`) deleted
+his city and departed on 2026-12-09, one day before Bulgoki. Including
+WeRBorg's reserved seat, the roster has 45 current members and ten former
+members. All current join dates are known.
+
+The refresh checked all 44 current and 258 previous member rows on Foestats.
+Of the previous members, 223 had player IDs. The 35 unidentified departures
+were all dated 2026-08-22 or earlier. The browser displayed midnight UTC dates
+on the previous evening in Eastern time. The conversion back to calendar dates
+matched all 39 comparable joins and 222 comparable departures in the saved
+2026-12-10 data.
+
 Leadership reserved WeRBorg’s (`852268218`) seat during his educational field
 trip to Corner Bar. Keep him current with `seatReserved: true`, preserving his
 2022-03-10 join date and original tagline, even if a later source lists a
@@ -662,9 +681,11 @@ above describe the old import convention. Game player IDs identify members
 independently of names.
 
 Do not infer join dates from the first contribution or the first observed
-record. Leave unknown dates blank. The recorded date is the anniversary anchor;
-leadership can decide whether a returning member keeps an original date or uses
-a new date.
+record. Leave unknown dates blank. When a member returns after a break spent
+entirely without a guild, keep their original GoE join date for anniversaries.
+Verify the break through the player's guild history or leadership confirmation.
+If the member joined another guild or the history is unclear, check with
+leadership before changing the recorded date.
 
 The Members page is read-only and always displays the published shared roster.
 It provides search, filtering, and sorting, with no roster editing or message-copy controls.

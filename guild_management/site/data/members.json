@@ -12,6 +12,13 @@
       "tagline": "🥇 Originating Founder 🥇"
     },
     {
+      "id": "us24-854838909",
+      "name": "427troy",
+      "playerId": "854838909",
+      "joinedOn": "2026-02-14",
+      "status": "current"
+    },
+    {
       "id": "us24-15707921",
       "name": "Aint2Lucid",
       "playerId": "15707921",
@@ -152,6 +159,13 @@
       "tagline": "🏛️ Sovereign of 49 GBs"
     },
     {
+      "id": "us24-21124462",
+      "name": "JudgeJuryAGDAPros",
+      "playerId": "21124462",
+      "joinedOn": "2026-12-24",
+      "status": "current"
+    },
+    {
       "id": "us24-856034122",
       "name": "Justin 2556",
       "playerId": "856034122",
@@ -205,7 +219,8 @@
       "name": "lord pea",
       "playerId": "856113398",
       "joinedOn": "2026-10-09",
-      "status": "current"
+      "status": "former",
+      "departedOn": "2026-12-09"
     },
     {
       "id": "us24-17468393",
@@ -342,7 +357,8 @@
       "name": "Tiberius the Fisher",
       "playerId": "19909277",
       "joinedOn": "2025-11-09",
-      "status": "current"
+      "status": "former",
+      "departedOn": "2026-12-22"
     },
     {
       "id": "us24-8629248",
